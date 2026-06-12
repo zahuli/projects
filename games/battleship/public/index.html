@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battleship</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="masthead">
+      <h1>Battleship</h1>
+      <div class="rule">Engage the enemy fleet</div>
+    </header>
+
+    <!-- ============ LOBBY ============ -->
+    <section id="screen-lobby" class="screen active">
+      <div class="panel lobby-wrap">
+        <p class="lede">Enter your captain's name to take command. Share the
+          WiFi link printed in your terminal with the second player.</p>
+        <div class="namefield">
+          <input id="nameInput" type="text" maxlength="20" placeholder="Captain's name…" autocomplete="off" />
+          <button id="joinBtn">Take command</button>
+        </div>
+        <div id="rosterStatus" class="roster-status" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============ PLACEMENT ============ -->
+    <section id="screen-placement" class="screen">
+      <div class="panel">
+        <h2 class="section-title">Deploy your fleet</h2>
+        <div class="board-row">
+          <div class="board-block">
+            <div id="placeGrid" class="grid"></div>
+            <div class="board-caption">Your waters</div>
+          </div>
+          <div class="controls">
+            <div class="fleet-list" id="fleetList"></div>
+            <div class="btn-row">
+              <button id="rotateBtn" class="ghost">Rotate ↻</button>
+              <button id="randomBtn" class="ghost">Randomize</button>
+            </div>
+            <div class="btn-row">
+              <button id="clearBtn" class="ghost">Clear</button>
+              <button id="readyBtn" disabled>Ready</button>
+            </div>
+            <p class="hint">Click a square to drop the highlighted ship.
+              Click a placed ship to pick it back up. Press <strong>R</strong>
+              to rotate. Ships may not touch — not even at the corners.</p>
+            <div id="placeWaiting" class="waiting" hidden>
+              Fleet locked. Waiting for opponent<span class="dots"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BATTLE ============ -->
+    <section id="screen-battle" class="screen">
+      <div class="panel">
+        <div class="hud">
+          <div id="turnBanner" class="turn-banner">—</div>
+          <div class="scorecard">
+            <div class="score"><div class="n" id="scoreYou">0</div><div class="l">Your ships</div></div>
+            <div class="score"><div class="n" id="scoreThem">0</div><div class="l">Enemy ships</div></div>
+          </div>
+        </div>
+        <div class="board-row">
+          <div class="board-block">
+            <div id="targetGrid" class="grid"></div>
+            <div class="board-caption target">Target grid — fire here</div>
+          </div>
+          <div class="board-block">
+            <div id="ownGrid" class="grid"></div>
+            <div class="board-caption">Your fleet</div>
+          </div>
+        </div>
+        <div id="logLine" class="logline"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ GAME OVER ============ -->
+  <div id="gameover">
+    <div class="go-card">
+      <h2 id="goTitle"></h2>
+      <p id="goText"></p>
+      <button id="rematchBtn">Rematch</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
