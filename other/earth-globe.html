@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🌍 Упознај свет — Земља за децу</title>
+<style>
+  :root{
+    --panel: rgba(10, 18, 38, 0.82);
+    --panel-border: rgba(120, 170, 255, 0.35);
+    --accent: #ffd54d;
+    --text: #f2f6ff;
+    --muted: #9db4d8;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; overflow:hidden; }
+  body{
+    font-family: "Segoe UI", "Roboto", "Helvetica Neue", system-ui, sans-serif;
+    background:#03060f;
+    color:var(--text);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+  }
+  #scene{ position:fixed; inset:0; }
+  #labels{ position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+
+  /* Naslov */
+  #title{
+    position:fixed; top:16px; left:50%; transform:translateX(-50%);
+    text-align:center; z-index:10; pointer-events:none;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+  }
+  #title h1{ font-size: clamp(20px, 4vw, 34px); letter-spacing:0.5px; }
+  #title p{ font-size: clamp(12px, 2.4vw, 15px); color:var(--muted); margin-top:4px; }
+
+  /* Uputstvo */
+  #hint{
+    position:fixed; bottom:14px; left:50%; transform:translateX(-50%);
+    background:var(--panel); border:1px solid var(--panel-border);
+    padding:8px 16px; border-radius:999px; font-size:13px; color:var(--muted);
+    z-index:10; backdrop-filter: blur(8px); text-align:center; max-width:92vw;
+  }
+
+  /* Pretraga */
+  #searchWrap{
+    position:fixed; top:16px; left:16px; z-index:11; display:flex; gap:8px; flex-wrap:wrap;
+  }
+  #search{
+    background:var(--panel); border:1px solid var(--panel-border); color:var(--text);
+    padding:10px 14px; border-radius:12px; font-size:15px; width:200px; outline:none;
+    backdrop-filter: blur(8px);
+  }
+  #search::placeholder{ color:var(--muted); }
+  .btn{
+    background:var(--panel); border:1px solid var(--panel-border); color:var(--text);
+    padding:10px 14px; border-radius:12px; font-size:14px; cursor:pointer;
+    backdrop-filter: blur(8px); user-select:none; transition:background .15s;
+  }
+  .btn:hover{ background: rgba(40,70,130,0.85); }
+  .btn.active{ background: var(--accent); color:#1a1a00; border-color:var(--accent); font-weight:600; }
+
+  /* Legenda */
+  #legend{
+    position:fixed; bottom:64px; left:16px; z-index:10;
+    background:var(--panel); border:1px solid var(--panel-border);
+    padding:10px 12px; border-radius:14px; backdrop-filter: blur(8px);
+    font-size:12.5px; line-height:1.7;
+  }
+  #legend b{ display:block; margin-bottom:4px; font-size:13px; }
+  .leg{ display:flex; align-items:center; gap:7px; }
+  .dot{ width:11px; height:11px; border-radius:50%; box-shadow:0 0 6px rgba(0,0,0,0.6); }
+
+  /* Info kartica */
+  #info{
+    position:fixed; top:74px; right:16px; z-index:11; width:min(300px, 84vw);
+    background:var(--panel); border:1px solid var(--panel-border);
+    border-radius:18px; padding:18px; backdrop-filter: blur(10px);
+    box-shadow:0 12px 40px rgba(0,0,0,0.5);
+    opacity:0; transform:translateY(-8px); pointer-events:none; transition:all .25s;
+  }
+  #info.show{ opacity:1; transform:translateY(0); pointer-events:auto; }
+  #info .flag{ font-size:52px; line-height:1; }
+  #info .country{ font-size:24px; font-weight:700; margin-top:6px; }
+  #info .row{ margin-top:12px; font-size:15px; }
+  #info .row .k{ color:var(--muted); font-size:12.5px; text-transform:uppercase; letter-spacing:0.5px; }
+  #info .row .v{ font-size:18px; font-weight:600; margin-top:2px; }
+  #info .cap .v::before{ content:"★ "; color:var(--accent); }
+  #info .close{ position:absolute; top:10px; right:14px; font-size:20px; color:var(--muted);
+    cursor:pointer; line-height:1; }
+
+  /* 3D label */
+  .label{
+    color:#fff; font-size:12px; font-weight:600; text-align:center;
+    text-shadow: 0 1px 4px #000, 0 0 8px #000; white-space:nowrap;
+    pointer-events:none; transition:opacity .15s;
+  }
+  .label .cap{ display:block; font-size:10.5px; font-weight:400; color:var(--accent); }
+
+  /* Loader */
+  #loader{
+    position:fixed; inset:0; z-index:50; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; background:#03060f; gap:16px;
+    transition:opacity .6s; font-size:18px; color:var(--muted); text-align:center; padding:20px;
+  }
+  #loader.hide{ opacity:0; pointer-events:none; }
+  .spinner{ width:44px; height:44px; border:4px solid rgba(120,170,255,0.25);
+    border-top-color:#7aaaff; border-radius:50%; animation:spin 1s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  #loader small{ font-size:13px; color:#5b7099; max-width:340px; }
+
+  @media (max-width:600px){
+    #legend{ bottom:60px; font-size:11px; padding:8px; }
+    #search{ width:150px; }
+    #info{ top:auto; bottom:60px; right:8px; left:8px; width:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="spinner"></div>
+  <div>Учитавам планету Земљу…</div>
+  <small>Потребан је интернет за прво учитавање (сателитска слика Земље).</small>
+</div>
+
+<canvas id="scene"></canvas>
+<div id="labels"></div>
+
+<div id="title">
+  <h1>🌍 Упознај свет</h1>
+  <p>Заврти Земљу и додирни државу да сазнаш њен главни град</p>
+</div>
+
+<div id="searchWrap">
+  <input id="search" list="countryList" placeholder="Тражи државу…" autocomplete="off">
+  <datalist id="countryList"></datalist>
+  <div class="btn" id="toggleNames">Прикажи све називе</div>
+  <div class="btn active" id="toggleBorders">Границе</div>
+  <div class="btn" id="toggleSpin">⏸ Заустави ротацију</div>
+</div>
+
+<div id="legend"></div>
+
+<div id="info">
+  <div class="close" id="infoClose">✕</div>
+  <div class="flag"></div>
+  <div class="country"></div>
+  <div class="row cap"><div class="k">Главни град</div><div class="v"></div></div>
+  <div class="row"><div class="k">Континент</div><div class="v cont"></div></div>
+</div>
+
+<div id="hint">Превуци прстом или мишем да завртиш · Точкић или два прста за зумирање</div>
+
+<!-- Класични (global) Three.js — ради и када се фајл отвори директно (file://) -->
+<script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+<script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://unpkg.com/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+<script src="https://unpkg.com/topojson-client@3/dist/topojson-client.min.js"></script>
+
+<script>
+if(typeof THREE === 'undefined'){
+  document.getElementById('loader').innerHTML =
+    '<div style="color:#ff8080;font-size:16px">Није успело учитавање 3D библиотеке.<br><br>' +
+    '<small style="color:#9db4d8">Провери интернет конекцију и поново отвори страницу.</small></div>';
+} else {
+/* ---------- Континенти (боје) ---------- */
+const CONT = {
+  'Европа':                     '#2f7dff',
+  'Азија':                      '#ff8a1e',
+  'Африка':                     '#ffd21e',
+  'Северна Америка':            '#ff5fa8',
+  'Јужна Америка':              '#b06bff',
+  'Аустралија и Океанија':      '#1ecbc0',
+};
+
+/* ---------- Подаци: држава, главни град, координате, континент, застава ---------- */
+const DATA = [
+  // Европа
+  ['Србија','Београд',44.79,20.45,'Европа','🇷🇸'],
+  ['Хрватска','Загреб',45.81,15.98,'Европа','🇭🇷'],
+  ['Босна и Херцеговина','Сарајево',43.85,18.36,'Европа','🇧🇦'],
+  ['Црна Гора','Подгорица',42.44,19.26,'Европа','🇲🇪'],
+  ['Северна Македонија','Скопље',41.99,21.43,'Европа','🇲🇰'],
+  ['Словенија','Љубљана',46.06,14.51,'Европа','🇸🇮'],
+  ['Албанија','Тирана',41.33,19.82,'Европа','🇦🇱'],
+  ['Грчка','Атина',37.98,23.73,'Европа','🇬🇷'],
+  ['Бугарска','Софија',42.70,23.32,'Европа','🇧🇬'],
+  ['Румунија','Букурешт',44.43,26.10,'Европа','🇷🇴'],
+  ['Мађарска','Будимпешта',47.50,19.04,'Европа','🇭🇺'],
+  ['Аустрија','Беч',48.21,16.37,'Европа','🇦🇹'],
+  ['Италија','Рим',41.90,12.50,'Европа','🇮🇹'],
+  ['Немачка','Берлин',52.52,13.40,'Европа','🇩🇪'],
+  ['Француска','Париз',48.85,2.35,'Европа','🇫🇷'],
+  ['Шпанија','Мадрид',40.42,-3.70,'Европа','🇪🇸'],
+  ['Португалија','Лисабон',38.72,-9.14,'Европа','🇵🇹'],
+  ['Уједињено Краљевство','Лондон',51.51,-0.13,'Европа','🇬🇧'],
+  ['Ирска','Даблин',53.35,-6.26,'Европа','🇮🇪'],
+  ['Белгија','Брисел',50.85,4.35,'Европа','🇧🇪'],
+  ['Холандија','Амстердам',52.37,4.90,'Европа','🇳🇱'],
+  ['Швајцарска','Берн',46.95,7.44,'Европа','🇨🇭'],
+  ['Пољска','Варшава',52.23,21.01,'Европа','🇵🇱'],
+  ['Чешка','Праг',50.08,14.44,'Европа','🇨🇿'],
+  ['Словачка','Братислава',48.15,17.11,'Европа','🇸🇰'],
+  ['Украјина','Кијев',50.45,30.52,'Европа','🇺🇦'],
+  ['Русија','Москва',55.75,37.62,'Европа','🇷🇺'],
+  ['Норвешка','Осло',59.91,10.75,'Европа','🇳🇴'],
+  ['Шведска','Стокхолм',59.33,18.06,'Европа','🇸🇪'],
+  ['Финска','Хелсинки',60.17,24.94,'Европа','🇫🇮'],
+  ['Данска','Копенхаген',55.68,12.57,'Европа','🇩🇰'],
+  ['Исланд','Рејкјавик',64.15,-21.94,'Европа','🇮🇸'],
+  // Азија
+  ['Турска','Анкара',39.93,32.86,'Азија','🇹🇷'],
+  ['Кина','Пекинг',39.90,116.40,'Азија','🇨🇳'],
+  ['Јапан','Токио',35.68,139.69,'Азија','🇯🇵'],
+  ['Јужна Кореја','Сеул',37.57,126.98,'Азија','🇰🇷'],
+  ['Индија','Њу Делхи',28.61,77.21,'Азија','🇮🇳'],
+  ['Пакистан','Исламабад',33.68,73.05,'Азија','🇵🇰'],
+  ['Индонезија','Џакарта',-6.21,106.85,'Азија','🇮🇩'],
+  ['Тајланд','Бангкок',13.75,100.50,'Азија','🇹🇭'],
+  ['Вијетнам','Ханој',21.03,105.85,'Азија','🇻🇳'],
+  ['Филипини','Манила',14.60,120.98,'Азија','🇵🇭'],
+  ['Малезија','Куала Лумпур',3.14,101.69,'Азија','🇲🇾'],
+  ['Саудијска Арабија','Ријад',24.71,46.68,'Азија','🇸🇦'],
+  ['Иран','Техеран',35.69,51.39,'Азија','🇮🇷'],
+  ['Ирак','Багдад',33.31,44.36,'Азија','🇮🇶'],
+  ['Израел','Јерусалим',31.77,35.21,'Азија','🇮🇱'],
+  ['Казахстан','Астана',51.16,71.47,'Азија','🇰🇿'],
+  ['Уједињени Арапски Емирати','Абу Даби',24.45,54.38,'Азија','🇦🇪'],
+  ['Монголија','Улан Батор',47.89,106.91,'Азија','🇲🇳'],
+  ['Бангладеш','Дака',23.81,90.41,'Азија','🇧🇩'],
+  // Блиски исток
+  ['Сирија','Дамаск',33.51,36.29,'Азија','🇸🇾'],
+  ['Либан','Бејрут',33.89,35.50,'Азија','🇱🇧'],
+  ['Јордан','Аман',31.95,35.93,'Азија','🇯🇴'],
+  ['Палестина','Рамала',31.90,35.21,'Азија','🇵🇸'],
+  ['Јемен','Сана',15.35,44.21,'Азија','🇾🇪'],
+  ['Оман','Маскат',23.59,58.41,'Азија','🇴🇲'],
+  ['Катар','Доха',25.29,51.53,'Азија','🇶🇦'],
+  ['Бахреин','Манама',26.23,50.59,'Азија','🇧🇭'],
+  ['Кувајт','Кувајт',29.37,47.98,'Азија','🇰🇼'],
+  ['Кипар','Никозија',35.17,33.36,'Азија','🇨🇾'],
+  // Африка
+  ['Египат','Каиро',30.04,31.24,'Африка','🇪🇬'],
+  ['Мароко','Рабат',34.02,-6.83,'Африка','🇲🇦'],
+  ['Алжир','Алжир',36.75,3.06,'Африка','🇩🇿'],
+  ['Тунис','Тунис',36.81,10.18,'Африка','🇹🇳'],
+  ['Либија','Триполи',32.89,13.19,'Африка','🇱🇾'],
+  ['Нигерија','Абуџа',9.08,7.40,'Африка','🇳🇬'],
+  ['Јужноафричка Република','Преторија',-25.75,28.19,'Африка','🇿🇦'],
+  ['Кенија','Најроби',-1.29,36.82,'Африка','🇰🇪'],
+  ['Етиопија','Адис Абеба',9.03,38.74,'Африка','🇪🇹'],
+  ['Гана','Акра',5.60,-0.19,'Африка','🇬🇭'],
+  ['Танзанија','Додома',-6.16,35.75,'Африка','🇹🇿'],
+  ['Сенегал','Дакар',14.72,-17.47,'Африка','🇸🇳'],
+  ['Ангола','Луанда',-8.84,13.23,'Африка','🇦🇴'],
+  ['ДР Конго','Киншаса',-4.44,15.27,'Африка','🇨🇩'],
+  ['Република Конго','Бразавил',-4.27,15.28,'Африка','🇨🇬'],
+  ['Камерун','Јаунде',3.85,11.50,'Африка','🇨🇲'],
+  ['Габон','Либрвил',0.39,9.45,'Африка','🇬🇦'],
+  ['Екваторијална Гвинеја','Малабо',3.75,8.78,'Африка','🇬🇶'],
+  ['Централноафричка Република','Бангуи',4.36,18.58,'Африка','🇨🇫'],
+  ['Чад','Нџамена',12.11,15.05,'Африка','🇹🇩'],
+  ['Нигер','Нијамеј',13.51,2.12,'Африка','🇳🇪'],
+  ['Мали','Бамако',12.64,-8.00,'Африка','🇲🇱'],
+  ['Мауританија','Нуакшот',18.08,-15.98,'Африка','🇲🇷'],
+  ['Буркина Фасо','Уагадугу',12.37,-1.52,'Африка','🇧🇫'],
+  ['Обала Слоноваче','Јамусукро',6.82,-5.28,'Африка','🇨🇮'],
+  ['Гвинеја','Конакри',9.64,-13.58,'Африка','🇬🇳'],
+  ['Гвинеја Бисао','Бисао',11.86,-15.60,'Африка','🇬🇼'],
+  ['Гамбија','Банжул',13.45,-16.58,'Африка','🇬🇲'],
+  ['Сијера Леоне','Фритаун',8.48,-13.23,'Африка','🇸🇱'],
+  ['Либерија','Монровија',6.30,-10.80,'Африка','🇱🇷'],
+  ['Того','Ломе',6.13,1.22,'Африка','🇹🇬'],
+  ['Бенин','Порто Ново',6.50,2.60,'Африка','🇧🇯'],
+  ['Зеленортска Острва','Праја',14.92,-23.51,'Африка','🇨🇻'],
+  ['Сао Томе и Принсипе','Сао Томе',0.34,6.73,'Африка','🇸🇹'],
+  ['Судан','Картум',15.50,32.56,'Африка','🇸🇩'],
+  ['Јужни Судан','Џуба',4.85,31.58,'Африка','🇸🇸'],
+  ['Еритреја','Асмара',15.34,38.93,'Африка','🇪🇷'],
+  ['Џибути','Џибути',11.59,43.15,'Африка','🇩🇯'],
+  ['Сомалија','Могадиш',2.04,45.34,'Африка','🇸🇴'],
+  ['Уганда','Кампала',0.35,32.58,'Африка','🇺🇬'],
+  ['Руанда','Кигали',-1.94,30.06,'Африка','🇷🇼'],
+  ['Бурунди','Гитега',-3.43,29.93,'Африка','🇧🇮'],
+  ['Замбија','Лусака',-15.42,28.28,'Африка','🇿🇲'],
+  ['Малави','Лилонгве',-13.96,33.79,'Африка','🇲🇼'],
+  ['Мозамбик','Мапуто',-25.97,32.58,'Африка','🇲🇿'],
+  ['Зимбабве','Хараре',-17.83,31.05,'Африка','🇿🇼'],
+  ['Намибија','Виндхук',-22.56,17.08,'Африка','🇳🇦'],
+  ['Боцвана','Габороне',-24.63,25.92,'Африка','🇧🇼'],
+  ['Лесото','Масеру',-29.31,27.48,'Африка','🇱🇸'],
+  ['Есватини','Мбабане',-26.31,31.14,'Африка','🇸🇿'],
+  ['Мадагаскар','Антананариво',-18.88,47.51,'Африка','🇲🇬'],
+  ['Маурицијус','Порт Луис',-20.16,57.50,'Африка','🇲🇺'],
+  ['Комори','Морони',-11.70,43.26,'Африка','🇰🇲'],
+  ['Сејшели','Викторија',-4.62,55.45,'Африка','🇸🇨'],
+  // Северна Америка
+  ['Сједињене Америчке Државе','Вашингтон',38.90,-77.04,'Северна Америка','🇺🇸'],
+  ['Канада','Отава',45.42,-75.70,'Северна Америка','🇨🇦'],
+  ['Мексико','Мексико Сити',19.43,-99.13,'Северна Америка','🇲🇽'],
+  ['Куба','Хавана',23.11,-82.37,'Северна Америка','🇨🇺'],
+  ['Гватемала','Гватемала',14.63,-90.51,'Северна Америка','🇬🇹'],
+  ['Панама','Панама',8.98,-79.52,'Северна Америка','🇵🇦'],
+  ['Јамајка','Кингстон',17.97,-76.79,'Северна Америка','🇯🇲'],
+  ['Костарика','Сан Хозе',9.93,-84.08,'Северна Америка','🇨🇷'],
+  // Јужна Америка
+  ['Бразил','Бразилија',-15.79,-47.88,'Јужна Америка','🇧🇷'],
+  ['Аргентина','Буенос Ајрес',-34.60,-58.38,'Јужна Америка','🇦🇷'],
+  ['Чиле','Сантјаго',-33.45,-70.67,'Јужна Америка','🇨🇱'],
+  ['Перу','Лима',-12.05,-77.04,'Јужна Америка','🇵🇪'],
+  ['Колумбија','Богота',4.71,-74.07,'Јужна Америка','🇨🇴'],
+  ['Венецуела','Каракас',10.48,-66.90,'Јужна Америка','🇻🇪'],
+  ['Боливија','Ла Паз',-16.50,-68.15,'Јужна Америка','🇧🇴'],
+  ['Еквадор','Кито',-0.18,-78.47,'Јужна Америка','🇪🇨'],
+  ['Уругвај','Монтевидео',-34.90,-56.16,'Јужна Америка','🇺🇾'],
+  ['Парагвај','Асунсион',-25.30,-57.64,'Јужна Америка','🇵🇾'],
+  // Аустралија и Океанија
+  ['Аустралија','Канбера',-35.28,149.13,'Аустралија и Океанија','🇦🇺'],
+  ['Нови Зеланд','Велингтон',-41.29,174.78,'Аустралија и Океанија','🇳🇿'],
+  ['Папуа Нова Гвинеја','Порт Морзби',-9.44,147.18,'Аустралија и Океанија','🇵🇬'],
+  ['Фиџи','Сува',-18.14,178.44,'Аустралија и Океанија','🇫🇯'],
+];
+
+/* ---------- Основна сцена ---------- */
+const R = 100; // полупречник Земље
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+if('outputEncoding' in renderer){ renderer.outputEncoding = THREE.sRGBEncoding; }
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth/window.innerHeight, 0.1, 4000);
+camera.position.set(0, 60, 300);
+
+// CSS2D за називе
+const labelRenderer = new THREE.CSS2DRenderer({ element: document.getElementById('labels') });
+labelRenderer.setSize(window.innerWidth, window.innerHeight);
+
+// Контроле — миш, тачпад, тачскрин
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.rotateSpeed = 0.55;
+controls.enablePan = false;
+controls.minDistance = 130;
+controls.maxDistance = 380;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.35;
+
+/* ---------- Светла ---------- */
+scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+const sun = new THREE.DirectionalLight(0xffffff, 1.1);
+sun.position.set(-1, 0.4, 1);
+scene.add(sun);
+
+/* ---------- Звездано небо ---------- */
+(function stars(){
+  const g = new THREE.BufferGeometry();
+  const n = 2500, pos = new Float32Array(n*3);
+  for(let i=0;i<n;i++){
+    const a = i*2.399963; // златни угао
+    const y = 1 - (i/(n-1))*2;
+    const r = Math.sqrt(Math.max(0,1-y*y));
+    const d = 1400 + (i%7)*90;
+    pos[i*3]   = Math.cos(a)*r*d;
+    pos[i*3+1] = y*d;
+    pos[i*3+2] = Math.sin(a)*r*d;
+  }
+  g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color:0xffffff, size:2, sizeAttenuation:false })));
+})();
+
+/* ---------- Земља ---------- */
+const loader = new THREE.TextureLoader();
+loader.setCrossOrigin('anonymous');
+const base = 'https://unpkg.com/three-globe@2.31.0/example/img/';
+
+const earthMat = new THREE.MeshPhongMaterial({ color:0x224466, shininess:8 });
+const earth = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 96), earthMat);
+scene.add(earth);
+
+function hideLoader(){ document.getElementById('loader').classList.add('hide'); }
+
+loader.load(base+'earth-blue-marble.jpg',
+  t=>{ if('encoding' in t){ t.encoding = THREE.sRGBEncoding; } earthMat.map=t; earthMat.color.set(0xffffff); earthMat.needsUpdate=true; hideLoader(); },
+  undefined,
+  ()=>{ hideLoader(); }); // ако слика не успе, ипак прикажи плаву куглу
+loader.load(base+'earth-topology.png', t=>{ earthMat.bumpMap=t; earthMat.bumpScale=6; earthMat.needsUpdate=true; });
+loader.load(base+'earth-water.png',   t=>{ earthMat.specularMap=t; earthMat.specular=new THREE.Color(0x335577); earthMat.needsUpdate=true; });
+
+// Плави ореол (атмосфера)
+const glow = new THREE.Mesh(
+  new THREE.SphereGeometry(R*1.03, 64, 64),
+  new THREE.ShaderMaterial({
+    transparent:true, side:THREE.BackSide, blending:THREE.AdditiveBlending,
+    vertexShader:'varying vec3 vN; void main(){ vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader:'varying vec3 vN; void main(){ float i=pow(0.62-dot(vN,vec3(0.,0.,1.)),3.0); gl_FragColor=vec4(0.3,0.6,1.0,1.0)*i; }'
+  })
+);
+scene.add(glow);
+
+/* ---------- Помоћне функције ---------- */
+function toVec3(lat, lng, radius){
+  const phi = (90-lat)*Math.PI/180;
+  const theta = (lng+180)*Math.PI/180;
+  return new THREE.Vector3(
+    -radius*Math.sin(phi)*Math.cos(theta),
+     radius*Math.cos(phi),
+     radius*Math.sin(phi)*Math.sin(theta)
+  );
+}
+
+/* ---------- Маркери + називи ---------- */
+const markers = [];
+const markerGroup = new THREE.Group();
+earth.add(markerGroup);
+const dotGeo = new THREE.SphereGeometry(0.7, 14, 14);
+
+DATA.forEach(function(row){
+  const country=row[0], capital=row[1], lat=row[2], lng=row[3], cont=row[4], flag=row[5];
+  const color = new THREE.Color(CONT[cont]);
+  const pos = toVec3(lat, lng, R+0.6);
+
+  const mat = new THREE.MeshBasicMaterial({ color: color.clone() });
+  const dot = new THREE.Mesh(dotGeo, mat);
+  dot.position.copy(pos);
+
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(1.8, 2.4, 20),
+    new THREE.MeshBasicMaterial({ color: color.clone(), transparent:true, opacity:0.85, side:THREE.DoubleSide })
+  );
+  ring.position.set(0,0,0); // дете тачке — остаје тачно на маркеру
+  ring.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1), pos.clone().normalize()); // равно уз површину
+  dot.add(ring);
+
+  const el = document.createElement('div');
+  el.className = 'label';
+  el.innerHTML = country + '<span class="cap">★ ' + capital + '</span>';
+  const label = new THREE.CSS2DObject(el);
+  label.position.copy(pos.clone().normalize().multiplyScalar(6)); // мали помак ка споља (локално у односу на тачку)
+  label.visible = false;
+  dot.add(label);
+
+  const rec = { dot, ring, label, el, mat, country, capital, cont, flag, pos:pos.clone() };
+  dot.userData = rec;
+  markers.push(rec);
+  markerGroup.add(dot);
+});
+
+/* ---------- Границе држава ---------- */
+let borderLines = null;
+(function loadBorders(){
+  if(typeof topojson === 'undefined') return;
+  fetch('https://unpkg.com/world-atlas@2/countries-110m.json')
+    .then(function(r){ return r.json(); })
+    .then(function(topo){
+      const mesh = topojson.mesh(topo, topo.objects.countries); // заједничке границе, без дуплирања
+      const positions = [];
+      mesh.coordinates.forEach(function(line){
+        for(let i=0;i<line.length-1;i++){
+          const a = toVec3(line[i][1],   line[i][0],   R+0.4);
+          const b = toVec3(line[i+1][1], line[i+1][0], R+0.4);
+          positions.push(a.x,a.y,a.z, b.x,b.y,b.z);
+        }
+      });
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      borderLines = new THREE.LineSegments(g, new THREE.LineBasicMaterial({
+        color:0xbfe6ff, transparent:true, opacity:0.55
+      }));
+      earth.add(borderLines);
+    })
+    .catch(function(){ /* границе нису обавезне */ });
+})();
+
+/* ---------- Легенда ---------- */
+const legend = document.getElementById('legend');
+legend.innerHTML = '<b>Континенти</b>' + Object.keys(CONT)
+  .map(function(name){ return '<div class="leg"><span class="dot" style="background:'+CONT[name]+'"></span>'+name+'</div>'; }).join('');
+
+/* ---------- Аутокомплит за претрагу ---------- */
+document.getElementById('countryList').innerHTML =
+  DATA.map(function(d){ return '<option value="'+d[0]+'">'; }).join('');
+
+/* ---------- Интеракција: избор државе ---------- */
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+let selected = null;
+let showAll = false;
+
+const infoEl = document.getElementById('info');
+function selectMarker(rec, focus){
+  selected = rec;
+  infoEl.classList.add('show');
+  infoEl.querySelector('.flag').textContent = rec.flag;
+  infoEl.querySelector('.country').textContent = rec.country;
+  infoEl.querySelector('.cap .v').textContent = rec.capital;
+  infoEl.querySelector('.cont').textContent = rec.cont;
+  infoEl.querySelector('.cont').style.color = CONT[rec.cont];
+  if(focus) focusOn(rec);
+}
+document.getElementById('infoClose').onclick = function(){ infoEl.classList.remove('show'); selected=null; };
+
+// тап vs превлачење
+let downXY = null;
+renderer.domElement.addEventListener('pointerdown', function(e){ downXY=[e.clientX,e.clientY]; });
+renderer.domElement.addEventListener('pointerup', function(e){
+  if(!downXY) return;
+  const moved = Math.hypot(e.clientX-downXY[0], e.clientY-downXY[1]);
+  downXY = null;
+  if(moved > 6) return; // превлачење -> не бирамо
+  pick(e.clientX, e.clientY);
+});
+
+function pick(x,y){
+  pointer.x = (x/window.innerWidth)*2-1;
+  pointer.y = -(y/window.innerHeight)*2+1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(markers.map(function(m){ return m.dot; }), false);
+  if(hits.length){ selectMarker(hits[0].object.userData, false); }
+}
+
+// фокусирање камере на државу
+let focusTarget = null;
+function focusOn(rec){
+  const worldPos = rec.pos.clone().applyMatrix4(earth.matrixWorld);
+  const dist = camera.position.length();
+  focusTarget = worldPos.clone().normalize().multiplyScalar(dist);
+}
+
+/* ---------- Претрага ---------- */
+const search = document.getElementById('search');
+function runSearch(){
+  const q = search.value.trim().toLowerCase();
+  if(!q) return;
+  let rec = markers.find(function(m){ return m.country.toLowerCase()===q || m.capital.toLowerCase()===q; });
+  if(!rec) rec = markers.find(function(m){ return m.country.toLowerCase().indexOf(q)===0; });
+  if(rec){ controls.autoRotate=false; updateSpinBtn(); selectMarker(rec, true); }
+}
+search.addEventListener('change', runSearch);
+search.addEventListener('keydown', function(e){ if(e.key==='Enter') runSearch(); });
+
+/* ---------- Дугмад ---------- */
+const btnNames = document.getElementById('toggleNames');
+btnNames.onclick = function(){ showAll=!showAll; btnNames.classList.toggle('active',showAll);
+  btnNames.textContent = showAll ? 'Сакриј називе' : 'Прикажи све називе'; };
+
+const btnBorders = document.getElementById('toggleBorders');
+btnBorders.onclick = function(){
+  if(!borderLines) return;
+  borderLines.visible = !borderLines.visible;
+  btnBorders.classList.toggle('active', borderLines.visible);
+};
+
+const btnSpin = document.getElementById('toggleSpin');
+function updateSpinBtn(){ btnSpin.textContent = controls.autoRotate ? '⏸ Заустави ротацију' : '▶ Врти Земљу'; }
+btnSpin.onclick = function(){ controls.autoRotate=!controls.autoRotate; updateSpinBtn(); };
+controls.addEventListener('start', function(){ if(controls.autoRotate){ controls.autoRotate=false; updateSpinBtn(); } });
+
+/* ---------- Петља анимације ---------- */
+const camWorld = new THREE.Vector3();
+const wp = new THREE.Vector3();
+function animate(){
+  requestAnimationFrame(animate);
+
+  if(focusTarget){
+    camera.position.lerp(focusTarget, 0.08);
+    if(camera.position.distanceTo(focusTarget) < 1.5) focusTarget=null;
+  }
+
+  controls.update();
+  camera.getWorldPosition(camWorld);
+
+  // тачке задржавају сталну величину на екрану: смање се при зумирању, помаже код преклапања
+  const sizeFactor = Math.max(0.35, camWorld.length() / 260);
+
+  for(let i=0;i<markers.length;i++){
+    const m = markers[i];
+    m.dot.getWorldPosition(wp);
+    const normal = wp.clone().normalize();
+    const toCam = camWorld.clone().sub(wp).normalize();
+    const front = normal.dot(toCam) > 0.12;
+    const isSel = (m===selected);
+    m.mat.transparent = !front;
+    m.mat.opacity = front ? 1 : 0.15;
+    m.dot.scale.setScalar(sizeFactor * (isSel ? 2.4 : 1));
+    m.ring.visible = isSel && front; // прстен само око изабране државе — мање гужве
+    m.ring.material.opacity = front ? 1 : 0.1;
+    m.label.visible = front && (isSel || showAll);
+    m.el.style.fontWeight = isSel ? '700' : '600';
+  }
+
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
+}
+animate();
+
+/* ---------- Прилагођавање величине ---------- */
+window.addEventListener('resize', function(){
+  camera.aspect = window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  labelRenderer.setSize(window.innerWidth, window.innerHeight);
+});
+}
+</script>
+</body>
+</html>
