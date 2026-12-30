@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="sr-Cyrl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Јесења распродаја</title>
+<style>
+  :root {
+    --bg: #fbf3e2; --panel: #fffdf8; --ink: #3b3024; --muted: #8a7a66; --line: #e8dcc3;
+    --p1: #ef8420; --p1soft: #fde2c6; --p2: #2a9a58; --p2soft: #cdeedb;
+    --accent: #2b8a8a; --bad: #d64545; --good: #2a9a58; --wood: #c99a5b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    background: var(--bg); color: var(--ink); overflow: hidden; user-select: none;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:disabled { cursor: default; }
+
+  #app { display: grid; grid-template-columns: 270px 1fr 270px; gap: 14px; height: 100vh; padding: 14px; }
+
+  /* ---------- Новчаник ---------- */
+  .wallet {
+    background: var(--panel); border-radius: 18px; border: 3px solid var(--c);
+    padding: 12px; display: flex; flex-direction: column; gap: 8px; min-height: 0;
+    transition: box-shadow .2s, opacity .2s;
+  }
+  .wallet.p0 { --c: var(--p1); --soft: var(--p1soft); }
+  .wallet.p1 { --c: var(--p2); --soft: var(--p2soft); }
+  .wallet.active { box-shadow: 0 0 0 6px var(--soft), 0 10px 26px rgba(0,0,0,.12); }
+  .wallet.idle { opacity: .6; }
+  .w-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .w-name { font-size: 22px; font-weight: bold; color: var(--c); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .w-points { font-size: 22px; font-weight: bold; white-space: nowrap; }
+  .role { text-align: center; font-weight: bold; padding: 4px; border-radius: 10px; background: var(--soft); min-height: 30px; font-size: 17px; }
+  .roll-box { display: flex; align-items: center; gap: 10px; }
+  .roll-btn {
+    flex: 1; padding: 10px 6px; border-radius: 12px; border: none; background: var(--c); color: #fff;
+    font-weight: bold; font-size: 16px; box-shadow: 0 3px 0 rgba(0,0,0,.2);
+  }
+  .roll-btn:disabled { background: #d6cdbd; box-shadow: none; }
+  .roll-btn small { display: block; font-weight: normal; font-size: 11px; opacity: .85; }
+  .money { display: flex; flex-direction: column; gap: 4px; flex: 1; min-height: 0; }
+  .wrow {
+    display: flex; align-items: center; gap: 10px; padding: 3px 8px; border-radius: 10px;
+    border: 2px solid transparent; background: transparent; text-align: left; flex: 1; max-height: 54px;
+  }
+  .wrow:not(:disabled):hover { background: var(--soft); border-color: var(--c); }
+  .wrow.empty { opacity: .3; }
+  .wrow .slot { width: 76px; display: flex; justify-content: center; }
+  .cnt { font-size: 20px; font-weight: bold; }
+  .wallet.exch .wrow:not(:disabled) { border-style: dashed; border-color: var(--accent); }
+  .w-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .w-total { font-weight: bold; font-size: 15px; white-space: nowrap; }
+  .exch-btn { border: 2px solid var(--accent); background: #fff; color: var(--accent); border-radius: 10px; padding: 6px 8px; font-weight: bold; font-size: 14px; white-space: nowrap; }
+  .exch-btn.on { background: var(--accent); color: #fff; }
+  .exch-btn:disabled { opacity: .4; }
+
+  /* ---------- Коцкица ---------- */
+  .die {
+    width: 58px; height: 58px; border-radius: 12px; background: #fff; border: 3px solid #4a4038;
+    display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 6px; flex-shrink: 0;
+  }
+  .die span { display: flex; align-items: center; justify-content: center; }
+  .die span.pip::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #2b2520; }
+  .die.rolling { animation: shake .14s infinite; }
+  .die.blank { border-style: dashed; border-color: #c9bda8; }
+  @keyframes shake { 0%{transform:rotate(-12deg)} 50%{transform:rotate(12deg)} 100%{transform:rotate(-12deg)} }
+
+  /* ---------- Новац ---------- */
+  .bill {
+    display: inline-flex; align-items: center; justify-content: center; width: 70px; height: 36px;
+    border-radius: 6px; color: #fff; font-weight: bold; font-size: 18px; position: relative;
+    border: 2px solid rgba(255,255,255,.6); box-shadow: 0 2px 3px rgba(0,0,0,.25);
+    text-shadow: 0 1px 2px rgba(0,0,0,.35);
+  }
+  .bill::before { content: ""; position: absolute; inset: 3px; border: 1px dashed rgba(255,255,255,.45); border-radius: 4px; }
+  .bill::after { content: "дин"; position: absolute; right: 5px; bottom: 1px; font-size: 9px; font-weight: normal; }
+  .b100 { background: linear-gradient(135deg, #3d78c9, #1f4f93); }
+  .b50  { background: linear-gradient(135deg, #9a5bc4, #67348c); }
+  .b20  { background: linear-gradient(135deg, #48a35f, #24703a); }
+  .b10  { background: linear-gradient(135deg, #e0603a, #a83a1b); }
+  .coin {
+    display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+    font-weight: bold; color: #4a3610; box-shadow: 0 2px 3px rgba(0,0,0,.3), inset 0 0 0 2px rgba(255,255,255,.4);
+  }
+  .c5 { width: 42px; height: 42px; font-size: 18px; background: radial-gradient(circle, #f3d36b 0 55%, #c9ccd1 56% 100%); }
+  .c2 { width: 36px; height: 36px; font-size: 16px; background: radial-gradient(circle at 35% 35%, #e9e3cf, #b9ad86); }
+  .c1 { width: 31px; height: 31px; font-size: 15px; background: radial-gradient(circle at 35% 35%, #f6dd86, #c9a033); }
+
+  /* ---------- Средина ---------- */
+  .center { display: flex; flex-direction: column; gap: 10px; min-height: 0; min-width: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .title { font-size: 26px; font-weight: bold; color: var(--accent); letter-spacing: .5px; }
+  .title small { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0; font-weight: normal; }
+  .tools { display: flex; gap: 6px; }
+  .tool { border: 2px solid var(--line); background: var(--panel); border-radius: 10px; padding: 6px 10px; font-size: 14px; }
+  .tool:hover { border-color: var(--accent); }
+  .msg {
+    padding: 10px 14px; border-radius: 12px; background: var(--panel); border: 2px solid var(--line);
+    font-size: 18px; font-weight: bold; text-align: center; min-height: 48px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .msg.good { border-color: var(--good); background: #e6f6ec; }
+  .msg.bad { border-color: var(--bad); background: #fde9e9; animation: nudge .3s; }
+  @keyframes nudge { 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+  .board {
+    flex: 1; min-height: 0; display: grid; grid-template-columns: 76px repeat(3, 1fr);
+    grid-template-rows: repeat(6, 1fr); gap: 6px; background: #efe5cf; padding: 8px; border-radius: 16px;
+  }
+  .cell {
+    background: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    gap: 8px; position: relative; border: 3px solid transparent; min-height: 0; overflow: hidden;
+  }
+  .cell.dice-cell { background: #f7f2e7; }
+  .cell.dice-cell .die { width: 48px; height: 48px; border-width: 0; background: transparent; padding: 4px; }
+  .cell.dice-cell .die span.pip::after { width: 9px; height: 9px; }
+  .cell.dice-cell.hl { background: var(--soft); border-color: var(--c); }
+  .emoji { font-size: clamp(26px, 4.2vh, 40px); line-height: 1; }
+  .item-info { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .item-name { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .sign {
+    background: #f4e3c2; border: 2px solid var(--wood); border-radius: 5px; padding: 1px 6px;
+    font-weight: bold; font-size: 15px; white-space: nowrap; font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+  }
+  .cell.owned { background: var(--soft); border-color: var(--c); }
+  .cell.owned::after {
+    content: "✓"; position: absolute; top: 3px; right: 5px; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--c); color: #fff; font-size: 13px; font-weight: bold; display: flex; align-items: center; justify-content: center;
+  }
+  .cell.target { border-color: var(--c); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px var(--soft); } }
+  .o0 { --c: var(--p1); --soft: var(--p1soft); }
+  .o1 { --c: var(--p2); --soft: var(--p2soft); }
+
+  /* ---------- Пулт ---------- */
+  .counter {
+    background: #8b5e34; border-radius: 16px; padding: 10px; display: grid;
+    grid-template-columns: 170px 1fr 160px; gap: 10px; height: 172px; flex-shrink: 0;
+    box-shadow: inset 0 -6px 0 rgba(0,0,0,.18);
+  }
+  .counter.hidden-tray { grid-template-columns: 1fr; }
+  .c-item, .c-tray, .c-actions { background: #fffaf0; border-radius: 12px; padding: 8px; min-width: 0; }
+  .c-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; }
+  .c-item .emoji { font-size: 44px; }
+  .c-item .line { font-size: 14px; }
+  .c-item .line b { font-size: 17px; }
+  .c-tray { display: flex; flex-direction: column; gap: 6px; }
+  .tray-head { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  .tray-head b { color: var(--ink); font-size: 17px; }
+  .tray { flex: 1; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; overflow: auto; border: 2px dashed #e0d2b4; border-radius: 10px; padding: 6px; }
+  .tray button { border: none; background: none; padding: 0; }
+  .tray button:hover { transform: translateY(-3px); }
+  .tray-empty { color: #b9ab90; font-size: 14px; margin: auto; text-align: center; }
+  .c-actions { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .big-btn {
+    border: none; border-radius: 12px; padding: 14px 8px; font-size: 18px; font-weight: bold; color: #fff;
+    background: var(--c, var(--accent)); box-shadow: 0 4px 0 rgba(0,0,0,.2);
+  }
+  .big-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+  .big-btn.ghost { background: #fff; color: var(--ink); border: 2px solid var(--line); box-shadow: none; padding: 8px; font-size: 14px; }
+  .waiting { display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; font-weight: bold; text-align: center; padding: 10px; }
+
+  /* ---------- Прозори ---------- */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(59,48,36,.55); display: flex; align-items: center; justify-content: center; z-index: 10;
+  }
+  .overlay[hidden] { display: none; }
+  .modal {
+    background: var(--panel); border-radius: 22px; padding: 26px 32px; width: min(620px, 92vw); max-height: 92vh; overflow: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,.3);
+  }
+  .modal h1 { margin: 0 0 4px; color: var(--accent); font-size: 32px; text-align: center; }
+  .modal h2 { margin: 0 0 16px; color: var(--muted); font-size: 16px; font-weight: normal; text-align: center; }
+  .modal p, .modal li { font-size: 16px; line-height: 1.45; }
+  .names { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+  .names label { display: flex; flex-direction: column; gap: 4px; font-weight: bold; }
+  .names input { font: inherit; font-size: 18px; padding: 8px 10px; border-radius: 10px; border: 3px solid var(--c); }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .mode { border: 3px solid var(--line); border-radius: 12px; padding: 10px; background: #fff; text-align: left; }
+  .mode b { display: block; font-size: 17px; }
+  .mode span { font-size: 13px; color: var(--muted); }
+  .mode.sel { border-color: var(--accent); background: #e7f4f4; }
+  .modal .big-btn { width: 100%; }
+  .modal .row-btns { display: flex; gap: 10px; }
+  .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .score { border: 3px solid var(--c); background: var(--soft); border-radius: 14px; padding: 12px; text-align: center; }
+  .score .nm { font-weight: bold; font-size: 20px; color: var(--c); }
+  .score .pts { font-size: 30px; font-weight: bold; }
+  .winner { text-align: center; font-size: 26px; font-weight: bold; margin: 8px 0; }
+</style>
+</head>
+<body>
+<div id="app">
+  <section class="wallet p0" id="wallet0"></section>
+  <main class="center">
+    <div class="top">
+      <div class="title">🍂 Јесења распродаја <small>Математика око нас</small></div>
+      <div class="tools">
+        <button class="tool" id="voiceBtn" data-act="voice" hidden>🔊 Глас</button>
+        <button class="tool" data-act="rules">📖 Правила</button>
+        <button class="tool" data-act="new">🔄 Нова игра</button>
+      </div>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="board" id="board"></div>
+    <div class="counter" id="counter"></div>
+  </main>
+  <section class="wallet p1" id="wallet1"></section>
+</div>
+
+<div class="overlay" id="startOv">
+  <div class="modal">
+    <h1>🍂 Јесења распродаја</h1>
+    <h2>Продајемо и купујемо јесење плодове! Игра за два играча.</h2>
+    <div class="names">
+      <label class="o0">Први играч 🟠<input id="n0" maxlength="14" value="Играч 1"></label>
+      <label class="o1">Други играч 🟢<input id="n1" maxlength="14" value="Играч 2"></label>
+    </div>
+    <div class="modes">
+      <button class="mode sel" data-act="mode" data-easy="1"><b>🌱 Лакше</b><span>Види се колико новца има на пулту и у новчанику, уз помоћ када погрешиш.</span></button>
+      <button class="mode" data-act="mode" data-easy="0"><b>🌳 Теже</b><span>Све рачунаш сам/сама, у глави.</span></button>
+    </div>
+    <div class="row-btns">
+      <button class="big-btn ghost" data-act="rules">📖 Правила</button>
+      <button class="big-btn" data-act="start">Почни игру ▶</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="rulesOv" hidden>
+  <div class="modal">
+    <h1>📖 Правила</h1>
+    <ul>
+      <li>Сваки играч има по 5 новчаница од <b>100, 50, 20 и 10</b> динара и по 5 кованица од <b>5, 2 и 1</b> динар.</li>
+      <li>На почетку оба играча бацају коцкицу. Ко добије <b>већи број</b> почиње као <b>купац</b>, а други је <b>продавац</b>. Ако су бројеви исти, бацате поново.</li>
+      <li>Купац баца коцкицу, стаје на прво слободно поље у реду поред тог броја и купује то воће или поврће. Ако је ред пун, баца поново.</li>
+      <li>После сваке куповине <b>улоге се мењају</b>: купац постаје продавац, а продавац купац.</li>
+      <li>Купац кликће на новчанице и кованице у свом новчанику да их стави на пулт, па притисне <b>Плати</b>.</li>
+      <li>Продавац добија новац и враћа <b>кусур</b> из свог новчаника.</li>
+      <li>Нема ситно? Притисни <b>🔁 Размени</b>, па кликни на новчаницу да је разбијеш на ситније.</li>
+      <li>Ко обоји <b>последње поље у реду</b>, добија <b>1 поен ⭐</b>.</li>
+      <li>Игра се завршава када се обоје сва поља или када један играч више нема довољно новца ни за шта. Побеђује ко има више поена (ако је нерешено — ко има више новца).</li>
+      <li>Први играч може да баци коцкицу и тастером <b>A</b>, а други тастером <b>L</b>.</li>
+    </ul>
+    <button class="big-btn" data-act="closeRules">Разумем ✔</button>
+  </div>
+</div>
+
+<div class="overlay" id="endOv" hidden>
+  <div class="modal" id="endBox"></div>
+</div>
+
+<script>
+const ROWS = [
+  [{ n: 'јабуке', e: '🍎', p: 75 }, { n: 'шаргарепа', e: '🥕', p: 34 }, { n: 'крушке', e: '🍐', p: 53 }],
+  [{ n: 'паприка', e: '🌶️', p: 89 }, { n: 'дуње', e: '🍐', p: 46, f: 'hue-rotate(-30deg) saturate(1.8) brightness(1.1)' }, { n: 'кромпир', e: '🥔', p: 38 }],
+  [{ n: 'грожђе', e: '🍇', p: 92 }, { n: 'шљиве', e: '🫐', p: 51 }, { n: 'плави патлиџан', e: '🍆', p: 28 }],
+  [{ n: 'ораси', e: '🌰', p: 99 }, { n: 'краставци', e: '🥒', p: 23 }, { n: 'парадајз', e: '🍅', p: 37 }],
+  [{ n: 'купус', e: '🥬', p: 25 }, { n: 'карфиол', e: '🥦', p: 84, f: 'grayscale(1) brightness(1.45)' }, { n: 'бундева', e: '🎃', p: 96 }],
+  [{ n: 'празилук', e: '🧅', p: 24, f: 'hue-rotate(70deg)' }, { n: 'тиквица', e: '🥒', p: 32, f: 'hue-rotate(20deg) brightness(.8) saturate(1.4)' }, { n: 'пасуљ', e: '🫘', p: 86 }],
+];
+const DENOMS = [100, 50, 20, 10, 5, 2, 1];
+const SPLIT = { 100: [50, 50], 50: [20, 20, 10], 20: [10, 10], 10: [5, 5], 5: [2, 2, 1], 2: [1, 1] };
+const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 1, 2, 6, 7, 8] };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sum = arr => arr.reduce((a, b) => a + b, 0);
+const total = w => DENOMS.reduce((s, d) => s + d * w[d], 0);
+
+let S = null;
+let easyChoice = true;
+let voiceOn = false, voice = null, voiceNeedsLatin = false;
+
+function newGame(names, easy) {
+  S = {
+    names, easy,
+    wallets: [0, 1].map(() => Object.fromEntries(DENOMS.map(d => [d, 5]))),
+    points: [0, 0],
+    owner: ROWS.map(r => r.map(() => null)),
+    phase: 'start',           // start | roll | pay | change | wait | over
+    rolls: [null, null], face: [null, null], rolling: [false, false],
+    buyer: null, row: null, col: null,
+    tray: [], paid: 0, change: 0,
+    exch: [false, false],
+    msg: { text: 'Оба играча бацају коцкицу 🎲 — ко добије већи број, почиње као купац.', kind: '' },
+  };
+  render();
+}
+
+const seller = () => 1 - S.buyer;
+const item = () => ROWS[S.row][S.col];
+const nm = i => esc(S.names[i]);
+function activePlayer() {
+  if (S.phase === 'roll' || S.phase === 'pay') return S.buyer;
+  if (S.phase === 'change') return seller();
+  return null;
+}
+const handlingMoney = () => S.phase === 'pay' || S.phase === 'change';
+const canRoll = i => !S.rolling[i] &&
+  ((S.phase === 'start' && S.rolls[i] == null) || (S.phase === 'roll' && S.buyer === i));
+function setMsg(text, kind = '') { S.msg = { text, kind }; }
+
+/* ---------- Цртање ---------- */
+function dieHTML(v) {
+  let h = '';
+  for (let k = 0; k < 9; k++) h += `<span class="${v && PIPS[v].includes(k) ? 'pip' : ''}"></span>`;
+  return h;
+}
+function token(d) {
+  return d >= 10 ? `<span class="bill b${d}">${d}</span>` : `<span class="coin c${d}">${d}</span>`;
+}
+
+function renderWallet(i) {
+  const w = S.wallets[i], act = activePlayer();
+  const isActive = act === i;
+  let role = '';
+  if (S.buyer != null) role = S.buyer === i ? '🛒 Купац' : '🧺 Продавац';
+  else if (S.phase === 'start') role = S.rolls[i] != null ? 'Бацио/ла сам ✔' : 'Баци коцкицу!';
+
+  const el = $('wallet' + i);
+  el.className = `wallet p${i}` + (isActive ? ' active' : '') + (act != null && !isActive ? ' idle' : '') + (S.exch[i] ? ' exch' : '');
+  el.innerHTML = `
+    <div class="w-head"><div class="w-name">${nm(i)}</div><div class="w-points">⭐ ${S.points[i]}</div></div>
+    <div class="roll-box">
+      <div class="die ${S.face[i] ? '' : 'blank'} ${S.rolling[i] ? 'rolling' : ''}" id="die${i}">${dieHTML(S.face[i])}</div>
+      <button class="roll-btn" data-act="roll" data-p="${i}" ${canRoll(i) ? '' : 'disabled'}>🎲 Баци<small>тастер ${i === 0 ? 'A' : 'L'}</small></button>
+    </div>
+    <div class="role">${role}</div>
+    <div class="money">
+      ${DENOMS.map(d => {
+        const can = S.phase !== 'over' && w[d] > 0 && (S.exch[i] ? SPLIT[d] : isActive && handlingMoney());
+        return `<button class="wrow ${w[d] ? '' : 'empty'}" data-act="wallet" data-p="${i}" data-d="${d}" ${can ? '' : 'disabled'}>
+          <span class="slot">${token(d)}</span><span class="cnt">× ${w[d]}</span></button>`;
+      }).join('')}
+    </div>
+    <div class="w-foot">
+      <span class="w-total">${S.easy ? `Укупно: ${total(w)} дин.` : '👛 Новчаник'}</span>
+      <button class="exch-btn ${S.exch[i] ? 'on' : ''}" data-act="exch" data-p="${i}" ${S.phase === 'over' ? 'disabled' : ''}
+        title="Разбиј новчаницу на ситније">🔁 Размени</button>
+    </div>`;
+}
+
+function renderBoard() {
+  const target = (S.phase === 'pay' || S.phase === 'change') ? [S.row, S.col] : null;
+  let h = '';
+  ROWS.forEach((row, r) => {
+    const hl = target && target[0] === r;
+    h += `<div class="cell dice-cell ${hl ? 'hl o' + S.buyer : ''}"><div class="die">${dieHTML(r + 1)}</div></div>`;
+    row.forEach((it, c) => {
+      const o = S.owner[r][c];
+      const isT = target && target[0] === r && target[1] === c;
+      const cls = o != null ? `owned o${o}` : isT ? `target o${S.buyer}` : '';
+      h += `<div class="cell ${cls}">
+        <span class="emoji" style="${it.f ? `filter:${it.f}` : ''}">${it.e}</span>
+        <span class="item-info"><span class="sign">${it.p} дин.</span><span class="item-name">${it.n}</span></span>
+      </div>`;
+    });
+  });
+  $('board').innerHTML = h;
+}
+
+function renderCounter() {
+  const el = $('counter');
+  if (!handlingMoney()) {
+    el.className = 'counter hidden-tray';
+    const t = S.phase === 'start' ? '🎲 Бацајте коцкице! Ко добије већи број — почиње као купац.'
+      : S.phase === 'roll' ? `🎲 ${nm(S.buyer)}, баци коцкицу да видиш шта купујеш!`
+      : S.phase === 'over' ? 'Игра је завршена.' : '⏳';
+    el.innerHTML = `<div class="waiting">${t}</div>`;
+    return;
+  }
+  el.className = 'counter';
+  const it = item(), pay = S.phase === 'pay', who = activePlayer();
+  const trayTotal = sum(S.tray);
+  const info = pay
+    ? `<div class="line">Цена: <b>${it.p} дин.</b></div>`
+    : `<div class="line">Цена: <b>${it.p} дин.</b></div><div class="line">Плаћено: <b>${S.paid} дин.</b></div><div class="line">Кусур: <b>?</b></div>`;
+  el.innerHTML = `
+    <div class="c-item"><span class="emoji" style="${it.f ? `filter:${it.f}` : ''}">${it.e}</span><b>${it.n}</b>${info}</div>
+    <div class="c-tray">
+      <div class="tray-head"><span>${pay ? `🛒 ${nm(who)} плаћа` : `🧺 ${nm(who)} враћа кусур`}</span>
+        ${S.easy ? `<span>На пулту: <b>${trayTotal} дин.</b></span>` : ''}</div>
+      <div class="tray">
+        ${S.tray.length ? S.tray.map((d, k) => `<button data-act="tray" data-k="${k}" title="Врати у новчаник">${token(d)}</button>`).join('')
+          : `<div class="tray-empty">Кликни на новац у новчанику да га ставиш на пулт.<br>Кликни на новац на пулту да га вратиш.</div>`}
+      </div>
+    </div>
+    <div class="c-actions o${who}">
+      <button class="big-btn" data-act="${pay ? 'pay' : 'giveChange'}">${pay ? '💰 Плати' : '🪙 Врати кусур'}</button>
+      <button class="big-btn ghost" data-act="clearTray">↩ Врати све са пулта</button>
+    </div>`;
+}
+
+function render() {
+  renderWallet(0); renderWallet(1); renderBoard(); renderCounter();
+  const m = $('msg');
+  m.className = 'msg ' + S.msg.kind;
+  m.innerHTML = `<span>${S.msg.text}</span>`;
+  // поново покрени анимацију грешке
+  if (S.msg.kind === 'bad') { m.style.animation = 'none'; m.offsetHeight; m.style.animation = ''; }
+}
+
+/* ---------- Ток игре ---------- */
+function roll(i) {
+  if (!S || !canRoll(i)) return;
+  S.rolling[i] = true;
+  S.exch = [false, false];
+  const final = 1 + Math.floor(Math.random() * 6);
+  let t = 0;
+  render();
+  const iv = setInterval(() => {
+    t++;
+    S.face[i] = t >= 11 ? final : 1 + Math.floor(Math.random() * 6);
+    const die = $('die' + i);
+    if (die) { die.innerHTML = dieHTML(S.face[i]); die.classList.remove('blank'); }
+    tone(300 + Math.random() * 300, .03, 'square', .04);
+    if (t >= 11) {
+      clearInterval(iv);
+      S.rolling[i] = false;
+      if (S.phase === 'start') { S.rolls[i] = final; afterStartRoll(); }
+      else afterTurnRoll(final);
+    }
+  }, 65);
+}
+
+// Почетно бацање: ко добије већи број, почиње као купац.
+function afterStartRoll() {
+  const [a, b] = S.rolls;
+  if (a == null || b == null) { render(); return; }
+  if (a === b) {
+    setMsg(`Оба играча су добила ${a}! Баците поново. 🎲`);
+    return waitThen(() => { S.rolls = [null, null]; S.face = [null, null]; S.phase = 'start'; render(); }, 1600);
+  }
+  S.buyer = a > b ? 0 : 1;
+  setMsg(`${nm(S.buyer)} је добио/ла већи број и почиње као купац! 🛒`, 'good');
+  sfx('ok');
+  waitThen(startTurn, 2000);
+}
+
+function startTurn() {
+  Object.assign(S, { phase: 'roll', face: [null, null], row: null, col: null, tray: [] });
+  setMsg(`🛒 ${nm(S.buyer)} је купац, а 🧺 ${nm(seller())} продавац. ${nm(S.buyer)}, баци коцкицу!`);
+  render();
+}
+
+function rollAgain(text) {
+  setMsg(text);
+  waitThen(() => { S.phase = 'roll'; S.face[S.buyer] = null; render(); }, 2200);
+}
+
+// Купац баца: број на коцкици одређује ред на табли.
+function afterTurnRoll(v) {
+  S.row = v - 1;
+  const col = S.owner[S.row].findIndex(o => o === null);
+  if (col < 0) return rollAgain(`Ред ${v} је већ попуњен. ${nm(S.buyer)}, баци поново! 🎲`);
+  const it = ROWS[S.row][col];
+  if (total(S.wallets[S.buyer]) < it.p)
+    return rollAgain(`${nm(S.buyer)} нема довољно новца за ${it.n} (${it.p} дин.). Баци поново! 🎲`);
+  S.col = col; S.phase = 'pay'; S.tray = [];
+  setMsg(`🛒 ${nm(S.buyer)} купује <u>${it.n}</u> за <u>${it.p} дин.</u> од продавца ${nm(seller())}.`);
+  sfx('ok');
+  render();
+  speak(`${S.names[S.buyer]} купује ${it.n} за ${it.p} динара.`);
+}
+
+function waitThen(fn, ms) { S.phase = 'wait'; render(); setTimeout(fn, ms); }
+
+function clickWallet(i, d) {
+  const w = S.wallets[i];
+  if (!w[d]) return;
+  if (S.exch[i]) {
+    if (!SPLIT[d]) return;
+    w[d]--;
+    SPLIT[d].forEach(x => w[x]++);
+    S.exch[i] = false;
+    setMsg(`🔁 ${nm(i)} је разменио/ла ${d} дин. у ${SPLIT[d].join(' + ')} дин.`);
+    sfx('coin'); render();
+    return;
+  }
+  if (!handlingMoney() || activePlayer() !== i) return;
+  w[d]--; S.tray.push(d);
+  sfx('coin'); render();
+}
+
+function clickTray(k) {
+  const p = activePlayer();
+  if (!handlingMoney() || S.tray[k] == null) return;
+  S.wallets[p][S.tray[k]]++;
+  S.tray.splice(k, 1);
+  sfx('coin'); render();
+}
+
+function clearTray() {
+  const p = activePlayer();
+  if (!handlingMoney()) return;
+  S.tray.forEach(d => S.wallets[p][d]++);
+  S.tray = []; render();
+}
+
+function pay() {
+  const price = item().p, t = sum(S.tray);
+  if (t < price) {
+    setMsg(S.easy ? `На пулту је ${t} дин., а треба ${price} дин. Недостаје још ${price - t} дин.` : 'То није довољно новца. Додај још!', 'bad');
+    sfx('bad'); render(); return;
+  }
+  S.tray.forEach(d => S.wallets[seller()][d]++);
+  S.paid = t; S.change = t - price; S.tray = [];
+  if (S.change === 0) {
+    setMsg('Плаћено тачно — нема кусура! 👏', 'good');
+    return finishPurchase();
+  }
+  S.phase = 'change';
+  setMsg(`${nm(S.buyer)} је платио/ла ${t} дин. 🧺 ${nm(seller())}, колико кусура треба да вратиш?`);
+  sfx('ok'); render();
+  speak(`Плаћено ${t} динара. Колико је кусур?`);
+}
+
+function giveChange() {
+  const t = sum(S.tray);
+  if (t !== S.change) {
+    const hint = S.easy
+      ? `Вратио/ла си ${t} дин., а треба ${S.change} дин. (${S.paid} − ${item().p})`
+      : t < S.change ? 'Кусур није тачан — треба вратити више.' : 'Кусур није тачан — треба вратити мање.';
+    setMsg(hint, 'bad'); sfx('bad'); render(); return;
+  }
+  S.tray.forEach(d => S.wallets[S.buyer][d]++);
+  S.tray = [];
+  setMsg(`Тачно! Кусур је ${S.change} дин. 👏`, 'good');
+  finishPurchase();
+}
+
+function finishPurchase() {
+  const it = item(), b = S.buyer;
+  S.owner[S.row][S.col] = b;
+  const point = S.owner[S.row].every(o => o !== null);
+  if (point) {
+    S.points[b]++;
+    setMsg(`${S.msg.text} ${nm(b)} је обојио/ла последње поље у реду и добија 1 поен ⭐`, 'good');
+    sfx('point');
+    speak(`${S.names[b]} добија поен!`);
+  } else {
+    setMsg(`${S.msg.text} ${nm(b)} је купио/ла: ${it.n}.`, 'good');
+    sfx('done');
+  }
+  S.phase = 'wait'; S.exch = [false, false];
+  render();
+  // Улоге се мењају после сваке куповине.
+  setTimeout(() => {
+    if (checkEnd()) return;
+    S.buyer = seller();
+    startTurn();
+    setMsg(`🔄 Улоге се мењају! ${S.msg.text}`);
+    render();
+  }, point ? 2600 : 1900);
+}
+
+function checkEnd() {
+  const firstFree = S.owner.map((r, ri) => { const c = r.findIndex(o => o === null); return c < 0 ? null : ROWS[ri][c].p; }).filter(p => p != null);
+  if (!firstFree.length) { endGame('Сва поља су обојена!'); return true; }
+  const cheapest = Math.min(...firstFree);
+  for (const i of [0, 1]) {
+    if (total(S.wallets[i]) < cheapest) {
+      endGame(`${nm(i)} нема довољно новца ни за једно слободно поље.`);
+      return true;
+    }
+  }
+  return false;
+}
+
+function endGame(reason) {
+  S.phase = 'over';
+  setMsg('🏁 Крај игре! ' + reason);
+  render();
+  const [p0, p1] = S.points, m0 = total(S.wallets[0]), m1 = total(S.wallets[1]);
+  let win;
+  if (p0 !== p1) win = p0 > p1 ? 0 : 1;
+  else if (m0 !== m1) win = m0 > m1 ? 0 : 1;
+  const why = p0 === p1 && win != null ? '<br><small>(исти број поена — победа због више новца)</small>' : '';
+  $('endBox').innerHTML = `
+    <h1>🏁 Крај игре!</h1>
+    <h2>${reason}</h2>
+    <div class="winner">${win == null ? '🤝 Нерешено!' : `🏆 Победник: <span style="color:var(--${win ? 'p2' : 'p1'})">${nm(win)}</span>${why}`}</div>
+    <div class="scores">
+      ${[0, 1].map(i => `<div class="score o${i}"><div class="nm">${nm(i)}</div><div class="pts">⭐ ${S.points[i]}</div><div>💰 ${total(S.wallets[i])} дин.</div></div>`).join('')}
+    </div>
+    <button class="big-btn" data-act="new">Нова игра 🔄</button>`;
+  $('endOv').hidden = false;
+  sfx('point');
+  speak(win == null ? 'Нерешено!' : `Победник је ${S.names[win]}!`);
+}
+
+/* ---------- Звук ---------- */
+let AC;
+function tone(f, d, type = 'sine', v = .15, delay = 0) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const t = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d);
+  } catch (e) { /* без звука */ }
+}
+function sfx(kind) {
+  if (kind === 'coin') { tone(1300, .07, 'triangle', .12); tone(1900, .1, 'triangle', .08, .05); }
+  if (kind === 'ok') [523, 659].forEach((f, k) => tone(f, .15, 'sine', .12, k * .1));
+  if (kind === 'done') [523, 659, 784].forEach((f, k) => tone(f, .18, 'sine', .13, k * .1));
+  if (kind === 'point') [523, 659, 784, 1047, 784, 1047].forEach((f, k) => tone(f, .2, 'triangle', .14, k * .11));
+  if (kind === 'bad') { tone(220, .18, 'sawtooth', .07); tone(180, .25, 'sawtooth', .07, .15); }
+}
+
+/* ---------- Глас (ако постоји српски или хрватски глас) ---------- */
+const LAT = { а:'a',б:'b',в:'v',г:'g',д:'d',ђ:'đ',е:'e',ж:'ž',з:'z',и:'i',ј:'j',к:'k',л:'l',љ:'lj',м:'m',н:'n',њ:'nj',о:'o',п:'p',р:'r',с:'s',т:'t',ћ:'ć',у:'u',ф:'f',х:'h',ц:'c',ч:'č',џ:'dž',ш:'š' };
+const toLatin = s => s.replace(/[а-шА-Ш]/g, ch => { const l = LAT[ch.toLowerCase()] || ch; return ch === ch.toLowerCase() ? l : l[0].toUpperCase() + l.slice(1); });
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  voice = vs.find(v => /^sr/i.test(v.lang)) || null;
+  voiceNeedsLatin = false;
+  if (!voice) { voice = vs.find(v => /^(hr|bs)/i.test(v.lang)) || null; voiceNeedsLatin = !!voice; }
+  $('voiceBtn').hidden = !voice;
+}
+function speak(text) {
+  if (!voiceOn || !voice) return;
+  const u = new SpeechSynthesisUtterance(voiceNeedsLatin ? toLatin(text) : text);
+  u.voice = voice; u.lang = voice.lang; u.rate = .95;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+
+/* ---------- Догађаји ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const act = b.dataset.act, p = +b.dataset.p;
+  switch (act) {
+    case 'mode':
+      easyChoice = b.dataset.easy === '1';
+      document.querySelectorAll('.mode').forEach(m => m.classList.toggle('sel', m === b));
+      break;
+    case 'start': {
+      const names = [0, 1].map(i => $('n' + i).value.trim() || `Играч ${i + 1}`);
+      $('startOv').hidden = true;
+      newGame(names, easyChoice);
+      break;
+    }
+    case 'new':
+      $('endOv').hidden = true; $('startOv').hidden = false;
+      break;
+    case 'rules': $('rulesOv').hidden = false; break;
+    case 'closeRules': $('rulesOv').hidden = true; break;
+    case 'voice':
+      voiceOn = !voiceOn;
+      b.textContent = voiceOn ? '🔊 Глас: да' : '🔈 Глас: не';
+      if (voiceOn) speak('Добро дошли на јесењу распродају!');
+      break;
+    case 'roll': roll(p); break;
+    case 'wallet': clickWallet(p, +b.dataset.d); break;
+    case 'tray': clickTray(+b.dataset.k); break;
+    case 'clearTray': clearTray(); break;
+    case 'pay': if (S.phase === 'pay') pay(); break;
+    case 'giveChange': if (S.phase === 'change') giveChange(); break;
+    case 'exch':
+      S.exch[p] = !S.exch[p];
+      if (S.exch[p]) setMsg(`🔁 ${nm(p)}: кликни на новчаницу или кованицу коју желиш да размениш на ситније.`);
+      render();
+      break;
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (!S || !$('startOv').hidden || e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase();
+  if (k === 'a' || k === 'а') roll(0);
+  if (k === 'l' || k === 'л') roll(1);
+});
+
+// празна табла иза почетног екрана
+newGame(['Играч 1', 'Играч 2'], true);
+</script>
+</body>
+</html>
