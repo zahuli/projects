@@ -1,0 +1,1112 @@
+{
+  "ui": {
+    "achievement": "★ Dostignuće: {name}",
+    "level.n": "Nivo {n}",
+    "level.done": "✔ Nivo {n} je rešen. Osvojeno poena: {points}",
+    "delivery.useless": "Perić je primila fajlove, ali u njima nema dokaza. Pošalji log, Anino kretanje ili nalog za praćenje.",
+    "note.added": "[beleška] {note}",
+    "cron.ran": "[cron] {job} izvršen",
+    "help.more": "Celo uputstvo: man {cmd}",
+    "help.title": "Komande koje znaš:",
+    "help.footer": "Uputstvo za komandu: man <komanda>. Ako zapneš: hint.",
+    "man.title": "Priručnik igre PROXY",
+    "man.name": "IME",
+    "man.usage": "UPOTREBA",
+    "man.options": "OPCIJE",
+    "man.examples": "PRIMERI",
+    "man.reality": "U STVARNOSTI",
+    "hint.none": "Svi koraci ovog nivoa su završeni.",
+    "hint.cost": "-{cost} poena",
+    "hint.free": "besplatno",
+    "hint.label": "Hint {stage}/3",
+    "notes.empty": "Još nema beležaka. Lozinke, adrese i imena se ovde upisuju sami.",
+    "submit.unused": "Ovaj nivo se ne rešava komandom submit. Pogledaj objective.",
+    "submit.usage": "Upotreba: submit <odgovor>",
+    "submit.right": "Tačno.",
+    "submit.wrong": "Netačno. Proveri tragove i probaj ponovo.",
+    "reset.confirm": "Vratiti nivo na početak? (d/N)",
+    "reset.cancelled": "Nivo nije vraćen.",
+    "mail.date": "Datum",
+    "mail.from": "Od",
+    "mail.subject": "Naslov",
+    "exit.last": "Već si na svom laptopu. Iz igre se izlazi kroz meni.",
+    "tagline": "Ana Kovač je nestala. Njen disk je kod tebe.",
+    "ethics.title": "Pre početka",
+    "ethics.text": "Ova igra je izmišljena simulacija. Upad u tuđe sisteme bez dozvole je krivično delo. Ove veštine se legalno vežbaju na CTF takmičenjima i u sopstvenim laboratorijama.",
+    "ethics.ok": "Razumem",
+    "ethics.show": "Pravna napomena",
+    "menu": "Meni",
+    "menu.new": "Nova igra",
+    "menu.continue": "Nastavi",
+    "menu.back": "Nazad u igru",
+    "menu.levels": "Izbor nivoa",
+    "menu.settings": "Podešavanja",
+    "menu.achievements": "Dostignuća",
+    "menu.reset": "Vrati nivo na početak",
+    "menu.erase": "Obriši napredak",
+    "set.language": "Jezik",
+    "set.font": "Veličina slova",
+    "set.contrast": "Visok kontrast",
+    "set.learning": "Režim „Učenje“",
+    "set.learning.help": "Hintovi su besplatni i svaka komanda dobija objašnjenje. Nivoi se i dalje rešavaju redom, a rang se označava kao „Učenje“.",
+    "new.nick": "Tvoj nadimak",
+    "new.nick.help": "Mala slova, cifre, crtica. Najviše 16 znakova.",
+    "new.nick.bad": "Nadimak mora da počne malim slovom i sme da ima samo a-z, 0-9, - i _.",
+    "new.nick.taken": "To ime već postoji u priči. Izaberi drugo.",
+    "new.start": "Počni igru",
+    "new.overwrite": "Nova igra briše sačuvan napredak.",
+    "cancel": "Odustani",
+    "close": "Zatvori",
+    "confirm.erase": "Obrisati sav napredak? Ovo ne može da se vrati.",
+    "confirm.reset": "Vratiti nivo {n} na početak? Ono što si uradio u ovom nivou se poništava.",
+    "confirm.replay": "Preći na početak nivoa {n}? Napredak unutar trenutnog nivoa se gubi, a rešeni nivoi i poeni ostaju.",
+    "yes.erase": "Obriši",
+    "yes.reset": "Vrati na početak",
+    "yes.replay": "Pređi na nivo",
+    "levels.empty": "Ovde se pojavljuju rešeni nivoi.",
+    "levels.current": "trenutni",
+    "status.score": "Poeni",
+    "status.hints": "Hintovi",
+    "tab.terminal": "Terminal",
+    "tab.chat": "Čet",
+    "chat.typing": "{name} piše…",
+    "chat.unread": "nepročitanih poruka: {n}",
+    "input.label": "Komandna linija",
+    "input.hidden": "Lozinka (znakovi se ne prikazuju)",
+    "output.label": "Izlaz terminala",
+    "keys.label": "Pomoćni tasteri",
+    "key.up": "Prethodna komanda",
+    "key.down": "Sledeća komanda",
+    "trimmed": "[skriveno redova: {n}. Suzi upit ili koristi head, tail ili LIMIT]",
+    "done.title": "Šta si naučio",
+    "done.did": "Šta si uradio",
+    "done.real": "U stvarnosti",
+    "done.defend": "Kako se brani",
+    "done.next": "Sledeći nivo",
+    "done.stay": "Ostani još malo",
+    "done.points": "Poeni za nivo: {points}",
+    "end.replay": "Igraj nivo {n} ponovo",
+    "end.score": "Ukupno poena",
+    "end.rank": "Rang",
+    "end.menu": "Glavni meni",
+    "rank.kiddie": "Script kiddie",
+    "rank.junior": "Junior pentester",
+    "rank.senior": "Senior pentester",
+    "rank.lead": "Red team lead",
+    "rank.learning": "Učenje",
+    "save.off": "Pregledač ne dozvoljava čuvanje. Igra radi, ali se napredak gubi kad zatvoriš stranicu.",
+    "resumed": "Igra je nastavljena.",
+    "act": "Čin {n}",
+    "speaker.Marko": "Marko",
+    "speaker.Echo": "Echo ~",
+    "speaker.Ana": "Ana",
+    "speaker.Peric": "Perić",
+    "speaker.Sistem": "Sistem"
+  },
+  "achievements": {
+    "first-step": [
+      "Prvi trag",
+      "Reši prvi nivo."
+    ],
+    "archaeologist": [
+      "Arheolog",
+      "Pročitaj svaki fajl na Aninom disku."
+    ],
+    "manual": [
+      "Prvo uputstvo",
+      "Otvori man stranice za 10 različitih komandi."
+    ],
+    "curious": [
+      "Radoznalost",
+      "Pročitaj Anino uputstvo pre finala."
+    ],
+    "good-dog": [
+      "Dobar pas",
+      "Uđi u Anin mejl bez ijedne pogrešne lozinke."
+    ],
+    "one-command": [
+      "Jedna komanda",
+      "Reši nivo 4 jednim nmap pozivom."
+    ],
+    "strangers-script": [
+      "Nikad ne pokreći tuđi skript",
+      "Pokreni Echov alat. Pa dobro."
+    ],
+    "read-first": [
+      "Prvo čitaj",
+      "Pogledaj Echov skript, a nemoj ga pokrenuti."
+    ],
+    "domain-check": [
+      "Čiji je domen?",
+      "Uporedi pravi i lažni domen Huba 9 sa whois."
+    ],
+    "who-ordered": [
+      "Ko je naručio?",
+      "Pročitaj tabelu requests."
+    ],
+    "pipeline": [
+      "Vodoinstalater",
+      "Spoji četiri ili više komandi u jednu cev sa uniq."
+    ],
+    "no-traces": [
+      "Bez tragova",
+      "Završi finale bez ijednog rm."
+    ],
+    "custodian": [
+      "Čuvar dokaza",
+      "Dođi do dobrog kraja."
+    ],
+    "three-truths": [
+      "Tri istine",
+      "Vidi sva tri kraja."
+    ],
+    "clean-work": [
+      "Čist rad",
+      "Završi celu igru bez hintova."
+    ]
+  },
+  "explain": {
+    "help": "prikazuje sve otključane komande.",
+    "man": "otvara uputstvo za komandu.",
+    "hint": "daje sledeći stepen pomoći za prvi nezavršen korak.",
+    "notes": "prikazuje lozinke, adrese i imena koje si do sada otkrio.",
+    "objective": "podseća te šta treba da uradiš.",
+    "submit": "predaje zaključak kad nivo traži odgovor.",
+    "reset": "vraća nivo na početak.",
+    "clear": "briše prikaz, ne i istoriju komandi.",
+    "ls": "izlistava fajlove i foldere; opcija -l dodaje prava i vlasnika, a -a skrivene fajlove.",
+    "cd": "menja trenutni folder; vidiš ga u promptu pre znaka $.",
+    "pwd": "ispisuje punu putanju do foldera u kom si.",
+    "cat": "ispisuje ceo sadržaj fajla na ekran.",
+    "grep": "ispisuje samo redove u kojima se pojavljuje traženi tekst.",
+    "history": "prikazuje komande koje si kucao.",
+    "exiftool": "čita podatke sakrivene u fotografiji: datum, uređaj, lokaciju i komentar.",
+    "strings": "vadi delove fajla koji liče na tekst.",
+    "login": "pokušava prijavu na mejl nalog.",
+    "mail": "prikazuje listu poruka ili jednu poruku.",
+    "ip": "prikazuje tvoje mrežne interfejse i IP adrese.",
+    "ping": "šalje male pakete i meri koliko brzo se vraćaju.",
+    "nmap": "traži uređaje na mreži i portove na kojima nešto sluša.",
+    "curl": "traži stranicu od web servera i ispisuje je kao tekst.",
+    "ssh": "otvara šifrovanu vezu ka drugom računaru; sa `exit` se vraćaš.",
+    "whoami": "ispisuje ime trenutnog korisnika.",
+    "id": "prikazuje broj korisnika i grupe kojima pripada.",
+    "uname": "prikazuje koji sistem radi na ovoj mašini.",
+    "hostname": "ispisuje ime mašine na kojoj si.",
+    "exit": "zatvara SSH sesiju i vraća te na prethodnu mašinu.",
+    "bash": "izvršava komande iz skripte jednu po jednu.",
+    "base64": "pretvara base64 zapis nazad u običan sadržaj (sa -d).",
+    "dig": "pita DNS na koju adresu pokazuje domen.",
+    "whois": "prikazuje kad je domen registrovan i preko koga.",
+    "mysql": "povezuje se na bazu i šalje joj SQL upite.",
+    "echo": "ispisuje tekst; sa > ili >> ga upisuje u fajl.",
+    "sudo": "prikazuje da li ovaj korisnik sme nešto da radi kao root.",
+    "ps": "prikazuje šta trenutno radi na mašini i pod kojim korisnikom.",
+    "crontab": "prikazuje poslove koje je ovaj korisnik zakazao.",
+    "find": "obilazi foldere i ispisuje fajlove koji odgovaraju uslovima.",
+    "sleep": "pomera vreme u igri; za to vreme rade zakazani poslovi.",
+    "cp": "pravi kopiju fajla ili foldera.",
+    "chmod": "određuje ko sme da čita, menja i pokreće fajl.",
+    "head": "prikazuje samo prvih nekoliko redova.",
+    "tail": "prikazuje samo poslednjih nekoliko redova.",
+    "sort": "ređa redove, pa isti dolaze jedan do drugog.",
+    "uniq": "spaja iste redove; sa -c ih i broji.",
+    "awk": "iz svakog reda uzima samo kolone koje tražiš.",
+    "wc": "broji redove, reči i bajtove.",
+    "mkdir": "pravi nov folder.",
+    "mv": "premešta fajl ili mu menja ime.",
+    "rm": "trajno briše fajl.",
+    "tar": "spaja više fajlova u jednu arhivu.",
+    "sha256sum": "računa SHA-256 otisak sadržaja.",
+    "gpg": "radi sa ključevima i šifruje fajl tako da ga čita samo primalac.",
+    "scp": "prenosi fajl na drugi računar ili sa njega."
+  },
+  "man": {
+    "help": {
+      "short": "lista komandi koje znaš",
+      "usage": [
+        "help",
+        "help <komanda>",
+        "<komanda> --help"
+      ],
+      "options": [],
+      "examples": [
+        "help",
+        "help ls"
+      ],
+      "reality": "Komanda `help` u pravom bash-u opisuje samo ugrađene komande. Za ostale koristi `man`."
+    },
+    "man": {
+      "short": "uputstvo za komandu",
+      "usage": [
+        "man <komanda>"
+      ],
+      "options": [],
+      "examples": [
+        "man ls",
+        "man grep"
+      ],
+      "reality": "Prave man stranice su duže, ali imaju isti raspored. Iz njih se izlazi tasterom q."
+    },
+    "hint": {
+      "short": "pomoć za trenutni korak",
+      "usage": [
+        "hint"
+      ],
+      "options": [],
+      "examples": [
+        "hint"
+      ],
+      "reality": "Komanda igre. Prvi stepen je besplatan, drugi košta 50, a treći 100 poena."
+    },
+    "notes": {
+      "short": "automatske beleške",
+      "usage": [
+        "notes"
+      ],
+      "options": [],
+      "examples": [
+        "notes"
+      ],
+      "reality": "Komanda igre. U stvarnosti svaki istražitelj vodi dnevnik: šta je našao, gde i kada."
+    },
+    "objective": {
+      "short": "cilj trenutnog nivoa",
+      "usage": [
+        "objective"
+      ],
+      "options": [],
+      "examples": [
+        "objective"
+      ],
+      "reality": "Komanda igre."
+    },
+    "submit": {
+      "short": "predaja odgovora",
+      "usage": [
+        "submit <odgovor>"
+      ],
+      "options": [],
+      "examples": [
+        "submit example.com"
+      ],
+      "reality": "Komanda igre. Na CTF takmičenjima se rešenje („flag“) predaje na sličan način."
+    },
+    "reset": {
+      "short": "vraća nivo na početak",
+      "usage": [
+        "reset"
+      ],
+      "options": [],
+      "examples": [
+        "reset"
+      ],
+      "reality": "Komanda igre. U pravom Linuxu `reset` popravlja pokvaren prikaz terminala."
+    },
+    "clear": {
+      "short": "čisti ekran",
+      "usage": [
+        "clear"
+      ],
+      "options": [],
+      "examples": [
+        "clear"
+      ],
+      "reality": "Isto radi i prečica Ctrl+L."
+    },
+    "ls": {
+      "short": "sadržaj foldera",
+      "usage": [
+        "ls [-l] [-a] [path]"
+      ],
+      "options": [
+        [
+          "-l",
+          "Duži prikaz: prava, vlasnik, veličina, datum"
+        ],
+        [
+          "-a",
+          "Prikaži i skrivene fajlove (počinju tačkom)"
+        ]
+      ],
+      "examples": [
+        "ls",
+        "ls -l Documents",
+        "ls -la"
+      ],
+      "reality": "Skriveni fajlovi nisu zaštićeni, samo se podrazumevano ne prikazuju."
+    },
+    "cd": {
+      "short": "prelazak u drugi folder",
+      "usage": [
+        "cd <putanja>",
+        "cd ..",
+        "cd ~",
+        "cd -"
+      ],
+      "options": [
+        [
+          "..",
+          "Folder iznad"
+        ],
+        [
+          "~",
+          "Tvoj home folder"
+        ],
+        [
+          "-",
+          "Prethodni folder"
+        ]
+      ],
+      "examples": [
+        "cd Documents",
+        "cd ..",
+        "cd /etc"
+      ],
+      "reality": "Putanja koja počinje sa / je apsolutna, a ostale kreću od trenutnog foldera."
+    },
+    "pwd": {
+      "short": "ispisuje trenutni folder",
+      "usage": [
+        "pwd"
+      ],
+      "options": [],
+      "examples": [
+        "pwd"
+      ],
+      "reality": "Ime dolazi od „print working directory“."
+    },
+    "cat": {
+      "short": "ispisuje sadržaj fajla",
+      "usage": [
+        "cat [-n] <fajl...>"
+      ],
+      "options": [
+        [
+          "-n",
+          "Numeriši redove"
+        ]
+      ],
+      "examples": [
+        "cat beleske.txt",
+        "cat a.txt b.txt"
+      ],
+      "reality": "Za duge fajlove se u stvarnosti koristi `less`, koji prikazuje stranu po stranu."
+    },
+    "grep": {
+      "short": "traži redove koji sadrže obrazac",
+      "usage": [
+        "grep [-i] [-n] [-v] [-c] [-r] [-A N] <obrazac> [fajl...]"
+      ],
+      "options": [
+        [
+          "-i",
+          "Ne razlikuj velika i mala slova"
+        ],
+        [
+          "-n",
+          "Prikaži brojeve redova"
+        ],
+        [
+          "-v",
+          "Redovi koji NE sadrže obrazac"
+        ],
+        [
+          "-c",
+          "Samo broj pogodaka"
+        ],
+        [
+          "-r",
+          "Pretraži ceo folder"
+        ],
+        [
+          "-A N",
+          "Prikaži i N redova posle pogotka"
+        ]
+      ],
+      "examples": [
+        "grep ssh .bash_history",
+        "grep -rn halcyon Documents",
+        "cat log.txt | grep -v admin"
+      ],
+      "reality": "Pretraga logova sa grep je svakodnevni posao svakog administratora."
+    },
+    "history": {
+      "short": "istorija tvojih komandi",
+      "usage": [
+        "history"
+      ],
+      "options": [],
+      "examples": [
+        "history",
+        "history | grep ssh"
+      ],
+      "reality": "Istorija se čuva u ~/.bash_history, pa lozinke nikad ne kucaj direktno u komandu."
+    },
+    "exiftool": {
+      "short": "metapodaci fotografije",
+      "usage": [
+        "exiftool <fajl>"
+      ],
+      "options": [],
+      "examples": [
+        "exiftool Pictures/more_2022.jpg"
+      ],
+      "reality": "Mnoge društvene mreže uklanjaju EXIF pri objavi, ali slanje originala mejlom ili kroz oblak ga čuva."
+    },
+    "strings": {
+      "short": "čitljiv tekst iz binarnog fajla",
+      "usage": [
+        "strings <fajl>"
+      ],
+      "options": [],
+      "examples": [
+        "strings Pictures/bobi_ada.jpg"
+      ],
+      "reality": "Prvi alat kojim se gleda nepoznat fajl, jer ga čita bez pokretanja."
+    },
+    "login": {
+      "short": "prijava na mejl",
+      "usage": [
+        "login <adresa>"
+      ],
+      "options": [],
+      "examples": [
+        "login ime@posta.example"
+      ],
+      "reality": "Komanda igre. Pokušaj prijave na tuđi nalog bez dozvole je krivično delo."
+    },
+    "mail": {
+      "short": "čitanje mejlova",
+      "usage": [
+        "mail",
+        "mail <broj>",
+        "mail -H <broj>"
+      ],
+      "options": [
+        [
+          "-H",
+          "Prikaži i zaglavlja poruke"
+        ]
+      ],
+      "examples": [
+        "mail",
+        "mail 1",
+        "mail -H 2"
+      ],
+      "reality": "Zaglavlja pokazuju kojim serverima je mejl stvarno prošao. Ime pošiljaoca može da napiše bilo ko."
+    },
+    "ip": {
+      "short": "mrežne adrese računara",
+      "usage": [
+        "ip a"
+      ],
+      "options": [],
+      "examples": [
+        "ip a"
+      ],
+      "reality": "Oznaka /24 znači da mreža ima 256 adresa koje se razlikuju samo u poslednjem broju."
+    },
+    "ping": {
+      "short": "proverava da li je računar dostupan",
+      "usage": [
+        "ping [-c N] <host>"
+      ],
+      "options": [
+        [
+          "-c N",
+          "Pošalji N paketa (u igri podrazumevano 4)"
+        ]
+      ],
+      "examples": [
+        "ping -c 3 10.0.9.1"
+      ],
+      "reality": "Pravi ping na Linuxu šalje pakete dok ga ne prekineš sa Ctrl+C."
+    },
+    "nmap": {
+      "short": "skener mreže i portova",
+      "usage": [
+        "nmap [opcije] <cilj>"
+      ],
+      "options": [
+        [
+          "-sn",
+          "Samo otkrivanje uređaja (bez skeniranja portova)"
+        ],
+        [
+          "-sV",
+          "Otkrivanje servisa i verzija na otvorenim portovima"
+        ],
+        [
+          "-p",
+          "Skeniraj samo navedene portove, npr. -p 22,80"
+        ]
+      ],
+      "examples": [
+        "nmap -sn 10.0.9.0/24",
+        "nmap -sV 10.0.9.14"
+      ],
+      "reality": "Skeniranje tuđe mreže bez dozvole je u mnogim zemljama zabranjeno."
+    },
+    "curl": {
+      "short": "preuzima web stranice",
+      "usage": [
+        "curl [-I] [-s] [-o file] <url>"
+      ],
+      "options": [
+        [
+          "-I",
+          "Samo zaglavlja odgovora"
+        ],
+        [
+          "-s",
+          "Bez dodatnih poruka"
+        ],
+        [
+          "-o",
+          "Sačuvaj u fajl umesto na ekran"
+        ]
+      ],
+      "examples": [
+        "curl http://10.0.9.22/",
+        "curl -I http://halcyon-data.net/"
+      ],
+      "reality": "Nikad ne šalji izlaz curl-a pravo u bash ako nisi pročitao skript."
+    },
+    "ssh": {
+      "short": "prijava na udaljeni računar",
+      "usage": [
+        "ssh <korisnik>@<host>"
+      ],
+      "options": [],
+      "examples": [
+        "ssh ana@10.0.9.14"
+      ],
+      "reality": "Umesto lozinke bolje je koristiti par ključeva, a prijavu lozinkom isključiti."
+    },
+    "whoami": {
+      "short": "pod kojim si korisnikom",
+      "usage": [
+        "whoami"
+      ],
+      "options": [],
+      "examples": [
+        "whoami"
+      ],
+      "reality": "Prva komanda na nepoznatom sistemu."
+    },
+    "id": {
+      "short": "korisnik i njegove grupe",
+      "usage": [
+        "id [user]"
+      ],
+      "options": [],
+      "examples": [
+        "id"
+      ],
+      "reality": "Grupe odlučuju o pravima. Članstvo u grupi sudo ili adm znači više moći."
+    },
+    "uname": {
+      "short": "podaci o sistemu",
+      "usage": [
+        "uname [-a]"
+      ],
+      "options": [
+        [
+          "-a",
+          "Svi podaci: ime, verzija jezgra, arhitektura"
+        ]
+      ],
+      "examples": [
+        "uname -a"
+      ],
+      "reality": "Verzija jezgra otkriva da li je sistem redovno ažuriran."
+    },
+    "hostname": {
+      "short": "ime računara",
+      "usage": [
+        "hostname"
+      ],
+      "options": [],
+      "examples": [
+        "hostname"
+      ],
+      "reality": "Ime vidiš i u promptu, iza znaka @."
+    },
+    "exit": {
+      "short": "izlaz iz udaljene sesije",
+      "usage": [
+        "exit"
+      ],
+      "options": [],
+      "examples": [
+        "exit"
+      ],
+      "reality": "Zaboravljena otvorena sesija je česta bezbednosna greška."
+    },
+    "bash": {
+      "short": "pokreće skriptu",
+      "usage": [
+        "bash <fajl>",
+        "<komanda> | bash"
+      ],
+      "options": [],
+      "examples": [
+        "bash skripta.sh"
+      ],
+      "reality": "Skript radi sve što i ti smeš. Pročitaj ga pre pokretanja."
+    },
+    "base64": {
+      "short": "kodira i dekodira base64",
+      "usage": [
+        "base64 [-d] [fajl]"
+      ],
+      "options": [
+        [
+          "-d",
+          "Dekodiraj"
+        ]
+      ],
+      "examples": [
+        "base64 -d prilog.b64",
+        "cat prilog.b64 | base64 -d"
+      ],
+      "reality": "Base64 je zapis, a ne zaštita: svako može da ga vrati u original."
+    },
+    "dig": {
+      "short": "IP adresa domena",
+      "usage": [
+        "dig [+short] <domen>"
+      ],
+      "options": [
+        [
+          "+short",
+          "Samo adresa"
+        ]
+      ],
+      "examples": [
+        "dig +short hub9.example"
+      ],
+      "reality": "Dva domena na istoj adresi često imaju istog vlasnika, ali ne uvek: hosting se deli."
+    },
+    "whois": {
+      "short": "podaci o vlasniku domena",
+      "usage": [
+        "whois <domen>"
+      ],
+      "options": [],
+      "examples": [
+        "whois hub9.example"
+      ],
+      "reality": "Domen star nekoliko dana koji glumi poznatu firmu je siguran znak prevare."
+    },
+    "mysql": {
+      "short": "klijent za MySQL bazu",
+      "usage": [
+        "mysql -h <host> -u <korisnik> -p [db]",
+        "mysql ... -e \"SQL\" [db]"
+      ],
+      "options": [
+        [
+          "-h",
+          "Adresa servera"
+        ],
+        [
+          "-u",
+          "Korisnik"
+        ],
+        [
+          "-p",
+          "Pitaj za lozinku"
+        ],
+        [
+          "-e",
+          "Izvrši upit i izađi"
+        ]
+      ],
+      "examples": [
+        "mysql -h 203.0.113.50 -u reporting -p",
+        "SHOW DATABASES;",
+        "USE halcyon_prod;",
+        "SHOW TABLES;",
+        "DESCRIBE devices;",
+        "SELECT * FROM devices WHERE phone_model = 'Nova X2' LIMIT 5;"
+      ],
+      "reality": "Baza ne sme da bude dostupna sa interneta. Nalogu daj samo prava koja mu trebaju."
+    },
+    "echo": {
+      "short": "ispisuje tekst",
+      "usage": [
+        "echo <tekst>",
+        "echo <tekst> > file",
+        "echo <tekst> >> file"
+      ],
+      "options": [
+        [
+          ">",
+          "Upiši u fajl (briše stari sadržaj)"
+        ],
+        [
+          ">>",
+          "Dodaj na kraj fajla"
+        ]
+      ],
+      "examples": [
+        "echo zdravo",
+        "echo \"novi red\" >> beleske.txt"
+      ],
+      "reality": "Pazi: jedan znak > umesto dva briše ceo fajl."
+    },
+    "sudo": {
+      "short": "pokreće komande kao administrator",
+      "usage": [
+        "sudo -l"
+      ],
+      "options": [
+        [
+          "-l",
+          "Šta smem da pokrenem kao administrator?"
+        ]
+      ],
+      "examples": [
+        "sudo -l"
+      ],
+      "reality": "Preširoka sudo prava su među najčešćim propustima na Linux serverima."
+    },
+    "ps": {
+      "short": "pokrenuti procesi",
+      "usage": [
+        "ps aux"
+      ],
+      "options": [],
+      "examples": [
+        "ps aux",
+        "ps aux | grep root"
+      ],
+      "reality": "Lozinka navedena u komandnoj liniji vidi se u ovoj listi svima na sistemu."
+    },
+    "crontab": {
+      "short": "zakazani poslovi korisnika",
+      "usage": [
+        "crontab -l"
+      ],
+      "options": [
+        [
+          "-l",
+          "Prikaži zakazane poslove"
+        ]
+      ],
+      "examples": [
+        "crontab -l",
+        "cat /etc/crontab"
+      ],
+      "reality": "Sistemski poslovi su u /etc/crontab. Zapis */5 znači „na svakih 5 minuta“."
+    },
+    "find": {
+      "short": "traži fajlove",
+      "usage": [
+        "find <putanja> [-name pattern] [-type f] [-perm -o+w]"
+      ],
+      "options": [
+        [
+          "-name",
+          "Po imenu, npr. \"*.sh\""
+        ],
+        [
+          "-type f",
+          "Samo fajlovi"
+        ],
+        [
+          "-perm -o+w",
+          "Fajlovi koje svako sme da menja"
+        ]
+      ],
+      "examples": [
+        "find /opt -name \"*.sh\"",
+        "find / -perm -o+w -type f 2>/dev/null"
+      ],
+      "reality": "Administratori ovako traže fajlove sa preširokim pravima. Dodatak 2>/dev/null skriva greške."
+    },
+    "sleep": {
+      "short": "čeka zadato vreme",
+      "usage": [
+        "sleep <sekunde>"
+      ],
+      "options": [],
+      "examples": [
+        "sleep 300"
+      ],
+      "reality": "U igri sleep odmah pomera vreme i pokreće zakazane poslove. U stvarnosti bi zaista čekao."
+    },
+    "cp": {
+      "short": "kopira fajlove",
+      "usage": [
+        "cp [-r] <izvor> <cilj>"
+      ],
+      "options": [
+        [
+          "-r",
+          "Kopiraj ceo folder"
+        ]
+      ],
+      "examples": [
+        "cp a.txt b.txt",
+        "cp -r folder /tmp/"
+      ],
+      "reality": "Kopija pripada onome ko kopira, ali zadržava prava originala."
+    },
+    "chmod": {
+      "short": "menja prava nad fajlom",
+      "usage": [
+        "chmod <prava> <fajl>"
+      ],
+      "options": [
+        [
+          "644",
+          "Vlasnik menja, ostali čitaju"
+        ],
+        [
+          "600",
+          "Samo vlasnik čita i menja"
+        ],
+        [
+          "o+r",
+          "Dodaj ostalima pravo čitanja"
+        ]
+      ],
+      "examples": [
+        "chmod 644 log.txt",
+        "chmod o-w skripta.sh"
+      ],
+      "reality": "Prava 777 znače da svako sme da menja fajl. Ako ga pokreće root, to je otvoren ulaz."
+    },
+    "head": {
+      "short": "prvi redovi fajla",
+      "usage": [
+        "head [-n N] [fajl]"
+      ],
+      "options": [
+        [
+          "-n N",
+          "Prikaži prvih N redova (podrazumevano 10)"
+        ]
+      ],
+      "examples": [
+        "head -n 20 /tmp/auth.log"
+      ],
+      "reality": "Dobar prvi pogled na veliki fajl, da vidiš kako su redovi složeni."
+    },
+    "tail": {
+      "short": "poslednji redovi fajla",
+      "usage": [
+        "tail [-n N] [fajl]"
+      ],
+      "options": [
+        [
+          "-n N",
+          "Prikaži poslednjih N redova (podrazumevano 10)"
+        ]
+      ],
+      "examples": [
+        "tail -n 20 /tmp/auth.log"
+      ],
+      "reality": "U stvarnosti `tail -f` prati log dok se puni."
+    },
+    "sort": {
+      "short": "sortira redove",
+      "usage": [
+        "sort [-n] [-r] [-u] [fajl]"
+      ],
+      "options": [
+        [
+          "-n",
+          "Sortiraj kao brojeve"
+        ],
+        [
+          "-r",
+          "Obrnut redosled"
+        ],
+        [
+          "-u",
+          "Bez ponavljanja"
+        ]
+      ],
+      "examples": [
+        "sort imena.txt",
+        "sort | uniq -c | sort -rn"
+      ],
+      "reality": "Kombinacija sort, uniq -c i sort -rn daje „top listu“ bilo čega."
+    },
+    "uniq": {
+      "short": "spaja iste susedne redove",
+      "usage": [
+        "uniq [-c] [fajl]"
+      ],
+      "options": [
+        [
+          "-c",
+          "Prebroj ponavljanja"
+        ]
+      ],
+      "examples": [
+        "sort log.txt | uniq -c"
+      ],
+      "reality": "Gleda samo susedne redove, zato pre njega uvek ide sort."
+    },
+    "awk": {
+      "short": "izdvaja kolone",
+      "usage": [
+        "awk [-F sep] '{print $N}' [fajl]",
+        "awk '{print $N, $M}' [fajl]"
+      ],
+      "options": [
+        [
+          "-F",
+          "Znak koji razdvaja kolone"
+        ]
+      ],
+      "examples": [
+        "awk '{print $1}' log.txt",
+        "awk -F : '{print $1, $5}' /etc/passwd"
+      ],
+      "reality": "Pravi awk je ceo programski jezik. U igri radi samo ispis kolona."
+    },
+    "wc": {
+      "short": "broji redove, reči i bajtove",
+      "usage": [
+        "wc [-l] [fajl]"
+      ],
+      "options": [
+        [
+          "-l",
+          "Samo redovi"
+        ]
+      ],
+      "examples": [
+        "wc -l /tmp/auth.log"
+      ],
+      "reality": "Najbrži način da proveriš koliko je nešto veliko pre nego što ga ispišeš."
+    },
+    "mkdir": {
+      "short": "pravi folder",
+      "usage": [
+        "mkdir [-p] <folder>"
+      ],
+      "options": [
+        [
+          "-p",
+          "Napravi i foldere iznad; bez greške ako postoji"
+        ]
+      ],
+      "examples": [
+        "mkdir -p ~/dokazi"
+      ],
+      "reality": "Odvojen folder za svaki slučaj je pola uredne istrage."
+    },
+    "mv": {
+      "short": "premešta ili preimenuje",
+      "usage": [
+        "mv <izvor> <cilj>"
+      ],
+      "options": [],
+      "examples": [
+        "mv a.txt b.txt",
+        "mv a.txt folder/"
+      ],
+      "reality": "Postojeći fajl istog imena prepisuje bez pitanja."
+    },
+    "rm": {
+      "short": "briše fajlove",
+      "usage": [
+        "rm [-r] [-f] <fajl>"
+      ],
+      "options": [
+        [
+          "-r",
+          "Obriši folder i sve u njemu"
+        ],
+        [
+          "-f",
+          "Bez poruke ako fajl ne postoji"
+        ]
+      ],
+      "examples": [
+        "rm stari.txt"
+      ],
+      "reality": "Nema korpe za otpatke. A brisanje logova je i samo po sebi trag."
+    },
+    "tar": {
+      "short": "pakuje fajlove u arhivu",
+      "usage": [
+        "tar czf <arhiva> <putanje...>",
+        "tar tzf <arhiva>"
+      ],
+      "options": [
+        [
+          "czf",
+          "Napravi komprimovanu arhivu"
+        ],
+        [
+          "tzf",
+          "Prikaži sadržaj arhive"
+        ]
+      ],
+      "examples": [
+        "tar czf dokazi.tar.gz dokazi/",
+        "tar tzf dokazi.tar.gz"
+      ],
+      "reality": "Arhiva čuva imena, foldere i datume, ali ne štiti sadržaj."
+    },
+    "sha256sum": {
+      "short": "digitalni otisak fajla",
+      "usage": [
+        "sha256sum <fajl>"
+      ],
+      "options": [],
+      "examples": [
+        "sha256sum dokazi.tar.gz > dokazi.sha256"
+      ],
+      "reality": "Promena jednog slova menja ceo otisak. Tako se dokazuje da fajl nije diran."
+    },
+    "gpg": {
+      "short": "šifrovanje ključevima",
+      "usage": [
+        "gpg --import <ključ>",
+        "gpg --list-keys",
+        "gpg -e -r <primalac> <fajl>"
+      ],
+      "options": [
+        [
+          "--import",
+          "Dodaj tuđi javni ključ"
+        ],
+        [
+          "--list-keys",
+          "Prikaži ključeve"
+        ],
+        [
+          "-e -r",
+          "Šifruj za primaoca; pravi fajl .gpg"
+        ]
+      ],
+      "examples": [
+        "gpg --import peric.asc",
+        "gpg -e -r ime@posta.example fajl.txt"
+      ],
+      "reality": "Javnim ključem svako može da šifruje, a samo vlasnik privatnog ključa može da pročita."
+    },
+    "scp": {
+      "short": "kopira fajlove preko SSH-a",
+      "usage": [
+        "scp <fajl...> <korisnik>@<host>:<putanja>",
+        "scp <korisnik>@<host>:<putanja> <fajl>"
+      ],
+      "options": [],
+      "examples": [
+        "scp izvestaj.pdf marko@192.0.2.40:~/",
+        "scp reporting@203.0.113.50:/tmp/auth.log ~/dokazi/"
+      ],
+      "reality": "Prenos je šifrovan, ali fajl na odredištu nije, osim ako ga ti ne šifruješ."
+    }
+  }
+}

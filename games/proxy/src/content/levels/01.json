@@ -1,0 +1,365 @@
+{
+  "id": 1,
+  "act": 1,
+  "title": {
+    "sr": "Rezervna kopija",
+    "en": "The Backup"
+  },
+  "objective": {
+    "sr": "Pronađi šta je Ana istraživala pre nestanka. Trag je na njenom disku.",
+    "en": "Find out what Ana was investigating before she vanished. The trail is on her drive."
+  },
+  "start": {
+    "host": "laptop",
+    "user": "{{nick}}",
+    "cwd": "/mnt/ana-backup"
+  },
+  "clock": "2026-11-12T16:02:00",
+  "unlocks": [
+    "help",
+    "man",
+    "hint",
+    "notes",
+    "objective",
+    "submit",
+    "reset",
+    "clear",
+    "ls",
+    "cd",
+    "pwd",
+    "cat"
+  ],
+  "machines": {
+    "laptop": {
+      "hostname": "laptop",
+      "ips": [
+        "192.168.1.23"
+      ],
+      "os": "Linux laptop 6.1.0-18-amd64 #1 SMP x86_64 GNU/Linux",
+      "latency": "",
+      "users": {
+        "root": {
+          "uid": 0,
+          "home": "/root",
+          "groups": [
+            "root"
+          ]
+        },
+        "{{nick}}": {
+          "uid": 1000,
+          "home": "/home/{{nick}}",
+          "groups": [
+            "{{nick}}",
+            "sudo"
+          ],
+          "gecos": "{{nick}}"
+        }
+      },
+      "services": [],
+      "ps": "{{nick}}|1204|0.4|3.1|/usr/bin/terminal\n{{nick}}|1388|0.1|1.0|/usr/bin/chat",
+      "fs": {
+        "type": "dir",
+        "children": {
+          "etc": {
+            "type": "dir",
+            "children": {
+              "hostname": {
+                "type": "file",
+                "content": "laptop\n"
+              },
+              "passwd": {
+                "type": "file",
+                "content": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nsshd:x:110:65534::/run/sshd:/usr/sbin/nologin\n{{nick}}:x:1000:1000:{{nick}},,,:/home/{{nick}}:/bin/bash\n"
+              }
+            }
+          },
+          "home": {
+            "type": "dir",
+            "children": {
+              "{{nick}}": {
+                "type": "dir",
+                "mode": "drwxr-x---",
+                "children": {
+                  "ana_poruka.txt": {
+                    "type": "file",
+                    "content": {
+                      "sr": "Ana, ponedeljak 9.11. u 20:58:\n\nAko ovo čitaš, nešto nije u redu. Backup je kod Marka. PROXY.\n",
+                      "en": "Ana, Monday 9 Nov, 20:58:\n\nIf you are reading this, something is wrong. Marko has the backup. PROXY.\n"
+                    },
+                    "mtime": "2026-11-09T20:58:00"
+                  }
+                }
+              }
+            }
+          },
+          "root": {
+            "type": "dir",
+            "mode": "drwx------",
+            "children": {}
+          },
+          "tmp": {
+            "type": "dir",
+            "mode": "drwxrwxrwt",
+            "children": {}
+          },
+          "mnt": {
+            "type": "dir",
+            "children": {
+              "ana-backup": {
+                "type": "dir",
+                "owner": "{{nick}}",
+                "mtime": "2026-11-08T21:47:00",
+                "children": {
+                  "Documents": {
+                    "type": "dir",
+                    "children": {
+                      "clanci": {
+                        "type": "dir",
+                        "children": {
+                          "gradski-budzet.txt": {
+                            "type": "file",
+                            "content": {
+                              "sr": "GRADSKI BUDŽET: KO JE POTPISAO TREĆI ANEKS?\n(objavljeno 14.9.2026)\n\nUgovor o održavanju semafora poskupeo je tri puta za godinu dana.\nGrad tvrdi da je sve po zakonu. Aneks broj tri nema datum.\n",
+                              "en": "CITY BUDGET: WHO SIGNED THE THIRD ANNEX?\n(published 14 Sep 2026)\n\nThe traffic light maintenance contract tripled in price within a year.\nThe city says everything is legal. Annex number three has no date.\n"
+                            },
+                            "mtime": "2026-09-14T11:20:00"
+                          },
+                          "zagadjenje-reke.txt": {
+                            "type": "file",
+                            "content": {
+                              "sr": "ŠTA TEČE POSLE PONOĆI\n(nacrt)\n\nUzorci vode uzeti danju su čisti. Uzorci uzeti u 2h noću nisu.\nTreba mi još jedno merenje pre objavljivanja.\n",
+                              "en": "WHAT FLOWS AFTER MIDNIGHT\n(draft)\n\nWater samples taken by day are clean. Samples taken at 2 a.m. are not.\nI need one more measurement before publishing.\n"
+                            },
+                            "mtime": "2026-10-02T23:41:00"
+                          }
+                        }
+                      },
+                      "halcyon": {
+                        "type": "dir",
+                        "children": {
+                          "beleske.txt": {
+                            "type": "file",
+                            "content": {
+                              "sr": "HALCYON DATA\n- Kupuju lokacije korisnika iz 40+ besplatnih aplikacija (vreme, baterija, lampa).\n- Prodaju ih dalje \"partnerima\". Ko su partneri?\n- Izvor: V., radi kod njih. Ima izvod iz baze.\n- Sastanak: Hub 9, četvrtak 5.11. u 19h. V. šalje detalje na mejl.\n- Sve preko mejla ana.kovac@posta.example, NE preko telefona.\n",
+                              "en": "HALCYON DATA\n- They buy user locations from 40+ free apps (weather, battery, flashlight).\n- They sell them on to \"partners\". Who are the partners?\n- Source: V., works there. Has an extract from the database.\n- Meeting: Hub 9, Thursday 5 Nov at 7 p.m. V. will email the details.\n- Everything via email ana.kovac@posta.example, NOT by phone.\n"
+                            },
+                            "mtime": "2026-11-03T22:15:00"
+                          }
+                        }
+                      },
+                      "recepti.txt": {
+                        "type": "file",
+                        "content": {
+                          "sr": "PITA OD VIŠANJA (mamina)\n- 500 g kora, 1 kg višanja, 200 g šećera, griz\n- Marko sme samo jedno parče. JEDNO.\n",
+                          "en": "SOUR CHERRY PIE (mum's)\n- 500 g filo pastry, 1 kg sour cherries, 200 g sugar, semolina\n- Marko gets one slice only. ONE.\n"
+                        },
+                        "mtime": "2025-07-19T14:03:00"
+                      }
+                    }
+                  },
+                  "Downloads": {
+                    "type": "dir",
+                    "children": {}
+                  },
+                  "Pictures": {
+                    "type": "dir",
+                    "children": {
+                      "bobi_ada.jpg": {
+                        "type": "file",
+                        "content": "ÿØÿà\u0000\u0010JFIF\u0000\u0001\u0000\u0000Nova X2\u0000Bobi, prvi dan kod nas!\u0000ÿÙ",
+                        "binary": true,
+                        "size": 2411724,
+                        "mtime": "2019-06-14T18:22:05",
+                        "exif": {
+                          "Image Size": "4032x3024",
+                          "Make": "Nova",
+                          "Camera Model Name": "Nova X2",
+                          "Date/Time Original": "2019:06:14 18:22:05",
+                          "Comment": "Bobi, prvi dan kod nas!",
+                          "GPS Position": "44 deg 47' 12.00\" N, 20 deg 24' 3.00\" E"
+                        }
+                      },
+                      "more_2022.jpg": {
+                        "type": "file",
+                        "content": "ÿØÿà\u0000\u0010JFIF\u0000\u0001\u0000\u0000Nova X2\u0000ÿÙ",
+                        "binary": true,
+                        "size": 3148211,
+                        "mtime": "2022-08-03T09:15:40",
+                        "exif": {
+                          "Image Size": "4032x3024",
+                          "Make": "Nova",
+                          "Camera Model Name": "Nova X2",
+                          "Date/Time Original": "2022:08:03 09:15:40"
+                        }
+                      }
+                    }
+                  },
+                  ".bash_history": {
+                    "type": "file",
+                    "content": "cd ~\nls\nls -la\ncd Documents/clanci\nnano gradski-budzet.txt\nwc -w gradski-budzet.txt\ncd ..\nls\nnano recepti.txt\ncd ~/Pictures\nls -l\ncp /media/telefon/bobi_ada.jpg .\ncd ~/Documents\nmkdir halcyon\ncd ~/Documents/halcyon\nnano beleske.txt\nping -c 3 hub9.example\nssh ana@10.0.9.14\nscp izvod.csv ana@10.0.9.14:~/halcyon/\nrm izvod.csv\ncd ~\nmkdir .proxy\nnano .proxy/procitaj.txt\ngpg --import ~/.proxy/peric.asc\ncd ~/Pictures\nexiftool -all= foto_za_clanak.jpg\ncd ~/Documents/clanci\nnano zagadjenje-reke.txt\ndf -h\nexit\n",
+                    "mtime": "2026-11-08T21:47:00",
+                    "mode": "-rw-------"
+                  },
+                  ".proxy": {
+                    "type": "dir",
+                    "children": {
+                      "procitaj.txt": {
+                        "type": "file",
+                        "content": {
+                          "sr": "Ako mi se nešto desi:\nDokaze šalji SAMO inspektorki Jeleni Perić. Nikome drugom.\nŠifruj ih njenim ključem (peric.asc).\nNjen server: predaja@192.0.2.66, folder /inbox/\nLozinka je reč koju sam ti poslala.\n",
+                          "en": "If something happens to me:\nSend the evidence ONLY to Inspector Jelena Perić. Nobody else.\nEncrypt it with her key (peric.asc).\nHer server: predaja@192.0.2.66, folder /inbox/\nThe password is the word I sent you.\n"
+                        },
+                        "mtime": "2026-11-08T21:30:00"
+                      },
+                      "peric.asc": {
+                        "type": "file",
+                        "content": "-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nUFJPWFktR0FNRS1LRVk7bm90IGEgcmVhbCBrZXk7VUlEOkplbGVuYSBQZXJpYyA8amVsZW5hLnBl\ncmljQHBvbGljaWphLmV4YW1wbGU+CjtjcmVhdGVkIDIwMjQtMDItMTk7cnNhNDA5Njt0aGlzIGJs\nb2NrIGV4aXN0cyBvbmx5IGluc2lkZSB0aGUgZ2FtZQ==\n-----END PGP PUBLIC KEY BLOCK-----\n",
+                        "mtime": "2026-11-08T21:28:00"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "discoveries": [
+    {
+      "match": "ana.kovac@posta.example",
+      "note": {
+        "sr": "Anin mejl: ana.kovac@posta.example",
+        "en": "Ana's email: ana.kovac@posta.example"
+      }
+    }
+  ],
+  "intro": [
+    {
+      "from": "Sistem",
+      "text": {
+        "sr": "Četvrtak, 12. novembar. Tri dana posle Anine poslednje poruke: „Ako ovo čitaš, nešto nije u redu. Backup je kod Marka. PROXY.“",
+        "en": "Thursday, 12 November. Three days after Ana's last message: \"If you are reading this, something is wrong. Marko has the backup. PROXY.\""
+      }
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Hvala što si tu. Ana se ne javlja od ponedeljka, a policija kaže da sačekamo.",
+        "en": "Thanks for being here. Ana has been silent since Monday, and the police tell us to wait."
+      }
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Doneo sam njen eksterni disk. Evo, priključen je. Ja u ovom crnom prozoru ne vidim ništa.",
+        "en": "I brought her external drive. There, it's plugged in. That black window tells me nothing."
+      }
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Kreni od `help` ako ne znaš odakle. Ako zapneš, tu je i `hint`.",
+        "en": "Start with `help` if you are not sure where to begin. If you get stuck, there is `hint`."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "look",
+      "done": {
+        "event": "command",
+        "name": "ls"
+      },
+      "hints": [
+        {
+          "sr": "Prvo pogledaj šta je na disku.",
+          "en": "First, look at what is on the drive."
+        },
+        {
+          "sr": "Komanda `ls` prikazuje sadržaj foldera.",
+          "en": "The `ls` command shows what is in a folder."
+        },
+        {
+          "sr": "Ukucaj `ls`.",
+          "en": "Type `ls`."
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Možda prvo da vidimo šta uopšte ima na tom disku?",
+          "en": "Maybe we should first see what's even on that drive?"
+        }
+      }
+    },
+    {
+      "id": "read-notes",
+      "done": {
+        "event": "fileRead",
+        "host": "laptop",
+        "path": "/mnt/ana-backup/Documents/halcyon/beleske.txt"
+      },
+      "hints": [
+        {
+          "sr": "Novinari drže beleške u dokumentima.",
+          "en": "Journalists keep notes in their documents."
+        },
+        {
+          "sr": "Uđi u folder sa `cd Documents`, pa opet `ls`.",
+          "en": "Enter the folder with `cd Documents`, then `ls` again."
+        },
+        {
+          "sr": "`cat Documents/halcyon/beleske.txt` (iz foldera `/mnt/ana-backup`)",
+          "en": "`cat Documents/halcyon/beleske.txt` (from `/mnt/ana-backup`)"
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Ana je sve zapisivala. Sigurno ima neke beleške među dokumentima.",
+          "en": "Ana wrote everything down. There must be notes somewhere in her documents."
+        }
+      },
+      "hint1Done": {
+        "any": [
+          {
+            "event": "command",
+            "name": "cd",
+            "argIncludes": "Documents"
+          },
+          {
+            "event": "command",
+            "name": "ls",
+            "argIncludes": "Documents"
+          }
+        ]
+      }
+    }
+  ],
+  "goal": "read-notes",
+  "outro": [
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Halcyon? Nikad mi nije pominjala. Ima li još nešto na disku?",
+        "en": "Halcyon? She never mentioned it to me. Is there anything else on the drive?"
+      }
+    }
+  ],
+  "lesson": {
+    "did": {
+      "sr": "Kretao si se kroz foldere komandama `ls` i `cd` i pročitao fajl sa `cat`. Fajl sistem je stablo foldera.",
+      "en": "You moved through folders with `ls` and `cd` and read a file with `cat`. A file system is a tree of folders."
+    },
+    "real": {
+      "sr": "Ko drži tvoj disk u ruci, ima sve što na njemu nije šifrovano. Lozinka za prijavu na računar tu ne pomaže.",
+      "en": "Whoever holds your drive has everything on it that is not encrypted. Your login password does not help there."
+    },
+    "defend": {
+      "sr": "Šifruj diskove i rezervne kopije (LUKS, FileVault, BitLocker) i čuvaj ključ odvojeno od diska.",
+      "en": "Encrypt your drives and backups (LUKS, FileVault, BitLocker) and keep the key away from the drive."
+    }
+  }
+}

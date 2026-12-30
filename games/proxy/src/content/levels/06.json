@@ -1,0 +1,258 @@
+{
+  "id": 6,
+  "act": 2,
+  "title": {
+    "sr": "Mamac",
+    "en": "The Bait"
+  },
+  "objective": {
+    "sr": "Otkrij ko stoji iza lažnog mejla. Odgovor predaj sa `submit <domen ili firma>`.",
+    "en": "Find out who is behind the fake email. Hand in your answer with `submit <domain or company>`."
+  },
+  "start": {
+    "host": "hub9-srv",
+    "user": "ana",
+    "cwd": "/home/ana"
+  },
+  "clock": "2026-11-12T19:15:00",
+  "unlocks": [
+    "base64",
+    "dig",
+    "whois"
+  ],
+  "machines": {},
+  "domains": {
+    "hub9-coworking.co": {
+      "a": "203.0.113.50",
+      "whois": "Domain Name: hub9-coworking.co\nCreation Date: 2026-11-01T22:14:09Z\nRegistrar: NameBarn Example Ltd\nRegistrant Organization: REDACTED FOR PRIVACY\nName Server: ns1.halcyon-data.net\n"
+    },
+    "halcyon-data.net": {
+      "a": "203.0.113.50",
+      "whois": "Domain Name: halcyon-data.net\nCreation Date: 2017-08-23T08:02:51Z\nRegistrar: NameBarn Example Ltd\nRegistrant Organization: Halcyon Data d.o.o.\nName Server: ns1.halcyon-data.net\n"
+    },
+    "mail.halcyon-data.net": {
+      "a": "203.0.113.50",
+      "whois": "Domain Name: halcyon-data.net\nCreation Date: 2017-08-23T08:02:51Z\nRegistrar: NameBarn Example Ltd\nRegistrant Organization: Halcyon Data d.o.o.\nName Server: ns1.halcyon-data.net\n"
+    },
+    "hub9.example": {
+      "a": "198.51.100.20",
+      "whois": "Domain Name: hub9.example\nCreation Date: 2016-03-02T10:30:00Z\nRegistrar: Domeni Example\nRegistrant Organization: Hub 9 Coworking\nName Server: ns1.hub9.example\n"
+    }
+  },
+  "discoveries": [
+    {
+      "match": "ns1.halcyon-data.net",
+      "note": {
+        "sr": "Domeni hub9-coworking.co i halcyon-data.net koriste isti DNS server.",
+        "en": "The domains hub9-coworking.co and halcyon-data.net share a DNS server."
+      }
+    },
+    {
+      "match": "http://203.0.113.50/upload/ana",
+      "note": {
+        "sr": "Skript iz lažnog mejla šalje Documents na 203.0.113.50",
+        "en": "The script from the fake email sends Documents to 203.0.113.50"
+      }
+    }
+  ],
+  "intro": [
+    {
+      "from": "Echo",
+      "text": {
+        "sr": "U njenom folderu imaš jedan mejl. Pogledaj ko ga je stvarno poslao.",
+        "en": "There is an email in her folder. See who really sent it."
+      }
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Pravi sajt Huba je hub9.example, piše i na šoljama. Nema tu nikakvog „coworking“.",
+        "en": "The Hub's real site is hub9.example, it's even on the mugs. There's no \"coworking\" in it."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "read-eml",
+      "done": {
+        "event": "fileRead",
+        "host": "hub9-srv",
+        "path": "/home/ana/sumnjivo/hub9_pravila.eml"
+      },
+      "hints": [
+        {
+          "sr": "Ana je sačuvala sumnjiv mejl.",
+          "en": "Ana saved a suspicious email."
+        },
+        {
+          "sr": "Pogledaj folder `sumnjivo`.",
+          "en": "Look in the `sumnjivo` folder."
+        },
+        {
+          "sr": "`cat ~/sumnjivo/hub9_pravila.eml`",
+          "en": "`cat ~/sumnjivo/hub9_pravila.eml`"
+        }
+      ],
+      "nudge": {
+        "from": "Echo",
+        "text": {
+          "sr": "Folder sumnjivo. Ime kaže sve.",
+          "en": "The folder is called sumnjivo. It means \"suspicious\"."
+        }
+      },
+      "hint1Done": {
+        "any": [
+          {
+            "event": "command",
+            "name": "ls",
+            "argIncludes": "sumnjivo"
+          },
+          {
+            "event": "command",
+            "name": "cd",
+            "argIncludes": "sumnjivo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "decode",
+      "done": {
+        "any": [
+          {
+            "event": "command",
+            "name": "base64",
+            "argIncludes": "-d"
+          },
+          {
+            "event": "command",
+            "name": "base64",
+            "argIncludes": "--decode"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "sr": "Prilog je kodiran.",
+          "en": "The attachment is encoded."
+        },
+        {
+          "sr": "Kodiranje je base64.",
+          "en": "The encoding is base64."
+        },
+        {
+          "sr": "Najlakše: `base64 -d ~/sumnjivo/prilog.b64` (fajl stoji pored .eml). Može i `grep -A` nad .eml, pa `base64 -d`.",
+          "en": "Easiest: `base64 -d ~/sumnjivo/prilog.b64` (the file is next to the .eml). You can also use `grep -A` on the .eml, then `base64 -d`."
+        }
+      ],
+      "nudge": {
+        "from": "Echo",
+        "text": {
+          "sr": "Ona hrpa slova na kraju mejla nije šifra, samo kodiranje.",
+          "en": "That pile of letters at the end of the email is not encryption, just encoding."
+        }
+      }
+    },
+    {
+      "id": "domain",
+      "done": {
+        "any": [
+          {
+            "event": "command",
+            "name": "whois",
+            "argIncludes": "hub9-coworking.co"
+          },
+          {
+            "event": "command",
+            "name": "dig",
+            "argIncludes": "hub9-coworking.co"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "sr": "Da li je ovo pravi Hub 9?",
+          "en": "Is this the real Hub 9?"
+        },
+        {
+          "sr": "Uporedi domen pošiljaoca sa pravim domenom.",
+          "en": "Compare the sender's domain with the real one."
+        },
+        {
+          "sr": "`whois hub9-coworking.co` i `dig +short hub9-coworking.co`",
+          "en": "`whois hub9-coworking.co` and `dig +short hub9-coworking.co`"
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Čekaj, adresa u mejlu nije ona sa šolje. Može li se proveriti čija je?",
+          "en": "Wait, the address in the email isn't the one on the mug. Can you check whose it is?"
+        }
+      }
+    },
+    {
+      "id": "who-sent",
+      "done": {
+        "event": "submit",
+        "accept": [
+          "halcyon-data.net",
+          "halcyon",
+          "halcyon data"
+        ]
+      },
+      "hints": [
+        {
+          "sr": "Na koju adresu skript šalje fajlove?",
+          "en": "Which address does the script send the files to?"
+        },
+        {
+          "sr": "Uporedi IP adresu iz skripta sa adresom nekog domena iz zaglavlja.",
+          "en": "Compare the IP address in the script with the address of a domain from the headers."
+        },
+        {
+          "sr": "`submit halcyon-data.net`",
+          "en": "`submit halcyon-data.net`"
+        }
+      ],
+      "nudge": {
+        "from": "Echo",
+        "text": {
+          "sr": "Skript negde šalje fajlove. Čija je to adresa? Reci mi ime.",
+          "en": "The script sends files somewhere. Whose address is that? Give me a name."
+        }
+      }
+    }
+  ],
+  "goal": "who-sent",
+  "outro": [
+    {
+      "from": "Echo",
+      "text": {
+        "sr": "Halcyon. Znao sam. Njihov sajt je na 203.0.113.50. Pogledaj ga.",
+        "en": "Halcyon. I knew it. Their site is at 203.0.113.50. Take a look."
+      }
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Znači pratili su je od početka.",
+        "en": "So they were watching her from the start."
+      }
+    }
+  ],
+  "lesson": {
+    "did": {
+      "sr": "Pročitao si zaglavlja mejla, dekodirao prilog i uporedio domene sa `whois` i `dig`.",
+      "en": "You read email headers, decoded the attachment and compared domains with `whois` and `dig`."
+    },
+    "real": {
+      "sr": "Phishing se prepoznaje po domenu pošiljaoca, starosti domena i prilogu koji traži da se nešto pokrene.",
+      "en": "Phishing gives itself away by the sender's domain, the age of that domain and an attachment that asks you to run something."
+    },
+    "defend": {
+      "sr": "Proveri domen, potvrdi zahtev drugim kanalom i nikad ne pokreći priloge iz mejla.",
+      "en": "Check the domain, confirm the request through another channel and never run email attachments."
+    }
+  }
+}

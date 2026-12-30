@@ -1,0 +1,299 @@
+{
+  "id": 3,
+  "act": 1,
+  "title": {
+    "sr": "Pas i godina",
+    "en": "The Dog and the Year"
+  },
+  "objective": {
+    "sr": "Uđi u Anin mejl (ana.kovac@posta.example) i pročitaj poruku od V.",
+    "en": "Get into Ana's email (ana.kovac@posta.example) and read the message from V."
+  },
+  "start": {
+    "host": "laptop",
+    "user": "{{nick}}",
+    "cwd": "/mnt/ana-backup"
+  },
+  "clock": "2026-11-12T16:45:00",
+  "unlocks": [
+    "exiftool",
+    "strings",
+    "login",
+    "mail"
+  ],
+  "machines": {
+    "mail.posta.example": {
+      "hostname": "mail.posta.example",
+      "ips": [
+        "198.51.100.25"
+      ],
+      "os": "Linux mail 5.15.0 #1 SMP x86_64 GNU/Linux",
+      "users": {
+        "root": {
+          "uid": 0,
+          "home": "/root",
+          "groups": [
+            "root"
+          ]
+        }
+      },
+      "services": [],
+      "latency": "0.018",
+      "fs": {
+        "type": "dir",
+        "children": {}
+      },
+      "mailboxes": {
+        "ana.kovac@posta.example": {
+          "passwords": [
+            "bobi2019",
+            "Bobi2019"
+          ],
+          "reminder": {
+            "sr": "ime psa + godina kad je stigao",
+            "en": "dog's name + year he arrived"
+          },
+          "messages": [
+            {
+              "date": "2026-11-04 21:13",
+              "from": "V. <v.izvor@protonmail.example>",
+              "subject": {
+                "sr": "Četvrtak",
+                "en": "Thursday"
+              },
+              "headers": "Return-Path: <v.izvor@protonmail.example>\nReceived: from mail.protonmail.example (198.51.100.31)\nFrom: V. <v.izvor@protonmail.example>\nTo: ana.kovac@posta.example\nDate: Wed, 4 Nov 2026 21:13:40 +0100\nSubject: Cetvrtak\nContent-Type: text/plain; charset=UTF-8\n",
+              "body": {
+                "sr": "Četvrtak 19h, Hub 9, sto pored prozora.\nGostujuća Wi-Fi mreža: Hub9-Guest, lozinka Kafa2024!.\nImam izvod. Server u Hubu koristiš kao i do sad.\n— V.",
+                "en": "Thursday 7 p.m., Hub 9, the table by the window.\nGuest Wi-Fi: Hub9-Guest, password Kafa2024!.\nI have the extract. Use the server at the Hub as before.\n— V."
+              }
+            },
+            {
+              "date": "2026-11-05 16:40",
+              "from": "Hub 9 <info@hub9-coworking.co>",
+              "subject": {
+                "sr": "Hub 9: nova pravila korišćenja Wi-Fi mreže",
+                "en": "Hub 9: new Wi-Fi usage rules"
+              },
+              "headers": "Return-Path: <bounce@hub9-coworking.co>\nReceived: from mail.halcyon-data.net (203.0.113.50)\nFrom: \"Hub 9\" <info@hub9-coworking.co>\nTo: ana.kovac@posta.example\nDate: Thu, 5 Nov 2026 16:40:12 +0100\nSubject: Hub 9: nova pravila koriscenja Wi-Fi mreze\nContent-Type: multipart/mixed\n",
+              "body": {
+                "sr": "Poštovani, od četvrtka je obavezan novi Wi-Fi profil.\nPokrenite priloženi skript pre dolaska.\n\n[prilog: hub9_wifi.sh]",
+                "en": "Dear member, a new Wi-Fi profile is mandatory from Thursday.\nPlease run the attached script before you arrive.\n\n[attachment: hub9_wifi.sh]"
+              }
+            },
+            {
+              "date": "2026-11-06 10:05",
+              "from": "Gradski portal <redakcija@portal.example>",
+              "subject": {
+                "sr": "Rok za tekst",
+                "en": "Article deadline"
+              },
+              "headers": "Return-Path: <redakcija@portal.example>\nReceived: from mail.portal.example (198.51.100.40)\nFrom: Gradski portal <redakcija@portal.example>\nTo: ana.kovac@posta.example\nDate: Fri, 6 Nov 2026 10:05:02 +0100\nSubject: Rok za tekst\nContent-Type: text/plain; charset=UTF-8\n",
+              "body": {
+                "sr": "Ana, treba nam tekst o reci do srede. Javi se, zovemo te od jutros.",
+                "en": "Ana, we need the river story by Wednesday. Get in touch, we have been calling since this morning."
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "domains": {
+    "mail.posta.example": {
+      "a": "198.51.100.25",
+      "whois": "Domain Name: posta.example\nCreation Date: 2009-05-11T09:00:00Z\nRegistrant Organization: Posta Example\n"
+    }
+  },
+  "discoveries": [
+    {
+      "match": "Bobi, prvi dan kod nas!",
+      "note": {
+        "sr": "Pas se zove Bobi, stigao je 2019.",
+        "en": "The dog is called Bobi and arrived in 2019."
+      }
+    },
+    {
+      "match": "Kafa2024!",
+      "note": {
+        "sr": "Wi-Fi u Hub 9: Hub9-Guest, lozinka Kafa2024!",
+        "en": "Hub 9 Wi-Fi: Hub9-Guest, password Kafa2024!"
+      }
+    }
+  ],
+  "intro": [
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Za mejl nemam lozinku. Znam samo da je koristila glupe lozinke, stalno sam je zezao zbog toga.",
+        "en": "I don't have her email password. I only know she used silly ones, I teased her about it all the time."
+      }
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Na disku su i slike. Ona sa Bobijem na Adi mi je najdraža.",
+        "en": "There are photos on the drive too. The one with Bobi at Ada is my favourite."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "reminder",
+      "done": {
+        "any": [
+          {
+            "event": "command",
+            "name": "login",
+            "anyCode": true,
+            "argIncludes": "posta.example"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "sr": "Probaj da se prijaviš na njen mejl.",
+          "en": "Try logging into her email."
+        },
+        {
+          "sr": "`login ana.kovac@posta.example`, pa pogledaj podsetnik.",
+          "en": "`login ana.kovac@posta.example`, then look at the reminder."
+        },
+        {
+          "sr": "Podsetnik kaže: ime psa i godina. Traži ih na fotografiji.",
+          "en": "The reminder says: dog's name and year. Look for them in the photo."
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Probaj da se prijaviš na njen mejl, možda nam bar kaže u čemu je problem.",
+          "en": "Try logging into her email, maybe it will at least give us a clue."
+        }
+      }
+    },
+    {
+      "id": "exif",
+      "done": {
+        "any": [
+          {
+            "event": "command",
+            "name": "exiftool",
+            "argIncludes": "bobi_ada.jpg"
+          },
+          {
+            "event": "outputIncludes",
+            "text": "Bobi, prvi dan kod nas!",
+            "cmd": "exiftool"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "sr": "Fotografije često znaju više nego što se vidi.",
+          "en": "Photos often know more than they show."
+        },
+        {
+          "sr": "Probaj `exiftool` na fotografiji psa.",
+          "en": "Try `exiftool` on the photo of the dog."
+        },
+        {
+          "sr": "`exiftool Pictures/bobi_ada.jpg`: polje Comment ima ime, Date/Time Original godinu. Spoji ih malim slovima.",
+          "en": "`exiftool Pictures/bobi_ada.jpg`: the Comment field has the name, Date/Time Original has the year. Join them in lowercase."
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Telefon uz sliku zapamti kad je slikana, zar ne? Ona sa Bobijem je u folderu Pictures.",
+          "en": "A phone remembers when a picture was taken, right? The one with Bobi is in Pictures."
+        }
+      }
+    },
+    {
+      "id": "mail-in",
+      "done": {
+        "event": "login",
+        "host": "mail.posta.example",
+        "user": "ana.kovac"
+      },
+      "hints": [
+        {
+          "sr": "Imaš ime i godinu.",
+          "en": "You have the name and the year."
+        },
+        {
+          "sr": "Lozinka je ime psa i godina, bez razmaka.",
+          "en": "The password is the dog's name and the year, no spaces."
+        },
+        {
+          "sr": "`login ana.kovac@posta.example`, lozinka `bobi2019`",
+          "en": "`login ana.kovac@posta.example`, password `bobi2019`"
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Ime psa i godina... Bobi je stigao kad sam ja završavao školu, 2019.",
+          "en": "Dog's name and year... Bobi came when I was finishing school, 2019."
+        }
+      }
+    },
+    {
+      "id": "read-v",
+      "done": {
+        "event": "fileRead",
+        "host": "mail.posta.example",
+        "path": "/ana.kovac@posta.example/1"
+      },
+      "hints": [
+        {
+          "sr": "Pogledaj inbox.",
+          "en": "Check the inbox."
+        },
+        {
+          "sr": "`mail` prikazuje listu.",
+          "en": "`mail` shows the list."
+        },
+        {
+          "sr": "`mail 1`",
+          "en": "`mail 1`"
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Šta piše u inboxu? Ima li nešto od tog V.?",
+          "en": "What's in the inbox? Anything from that V.?"
+        }
+      },
+      "hint1Done": {
+        "event": "command",
+        "name": "mail"
+      }
+    }
+  ],
+  "goal": "read-v",
+  "outro": [
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Hub 9 je coworking na Dorćolu. Idem s tobom.",
+        "en": "Hub 9 is a coworking space in Dorćol. I am coming with you."
+      }
+    }
+  ],
+  "lesson": {
+    "did": {
+      "sr": "Pogodio si lozinku pomoću podsetnika i metapodataka (EXIF) sa fotografije.",
+      "en": "You guessed a password from its reminder and from photo metadata (EXIF)."
+    },
+    "real": {
+      "sr": "Lozinka od imena ljubimca i godine pogađa se za minut, a fotografije nose datum, model telefona i GPS lokaciju.",
+      "en": "A password made of a pet's name and a year is guessed within a minute, and photos carry the date, phone model and GPS location."
+    },
+    "defend": {
+      "sr": "Koristi menadžer lozinki i dvofaktorsku prijavu i ukloni metapodatke pre objavljivanja fotografija.",
+      "en": "Use a password manager and two-factor login, and strip metadata before publishing photos."
+    }
+  }
+}

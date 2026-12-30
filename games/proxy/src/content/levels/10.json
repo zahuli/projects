@@ -1,0 +1,257 @@
+{
+  "id": 10,
+  "act": 4,
+  "title": {
+    "sr": "Echo",
+    "en": "Echo"
+  },
+  "objective": {
+    "sr": "Otkrij ko je Echo. Odgovor predaj sa `submit <korisnik ili ime>`.",
+    "en": "Find out who Echo is. Hand in your answer with `submit <user or name>`."
+  },
+  "start": {
+    "host": "halcyon-app",
+    "user": "reporting",
+    "cwd": "/home/reporting"
+  },
+  "clock": "2026-11-12T21:12:00",
+  "unlocks": [
+    "head",
+    "tail",
+    "sort",
+    "uniq",
+    "awk",
+    "wc"
+  ],
+  "machines": {
+    "halcyon-app": {
+      "fs": {
+        "type": "dir",
+        "children": {
+          "home": {
+            "type": "dir",
+            "children": {
+              "d.ilic": {
+                "type": "dir",
+                "children": {
+                  "{{nick}}_notes.txt": {
+                    "type": "file",
+                    "content": "...\n",
+                    "mode": "-rw-------",
+                    "ifFlag": "ranEchoTool",
+                    "size": 1893,
+                    "mtime": "2026-11-12T19:02:00"
+                  }
+                }
+              }
+            }
+          },
+          "tmp": {
+            "type": "dir",
+            "children": {
+              "auth.log": {
+                "type": "file",
+                "content": "",
+                "gen": "authlog",
+                "ifMissing": true,
+                "mode": "-rw-r--r--",
+                "mtime": "2026-11-12T21:10:00"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "discoveries": [
+    {
+      "match": "d.ilic from 198.51.100.77",
+      "note": {
+        "sr": "d.ilic se prijavljuje sa 198.51.100.77, iste adrese na kojoj je Echov alat",
+        "en": "d.ilic logs in from 198.51.100.77, the same address that hosts Echo's tool"
+      }
+    },
+    {
+      "match": "Dejan Ilic,Security Ops",
+      "note": {
+        "sr": "d.ilic = Dejan Ilić, Halcyon Security Ops",
+        "en": "d.ilic = Dejan Ilić, Halcyon Security Ops"
+      }
+    }
+  ],
+  "intro": [
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Kopija loga je u /tmp/auth.log. Ko sve ulazi na taj server?",
+        "en": "The copy of the log is in /tmp/auth.log. Who has been logging into that server?"
+      }
+    },
+    {
+      "from": "Echo",
+      "text": {
+        "sr": "Ne troši vreme na log. Pošalji ga meni, ja ću ga pročitati.",
+        "en": "Don't waste time on the log. Send it to me, I'll read it."
+      }
+    },
+    {
+      "from": "Echo",
+      "text": {
+        "sr": "Uzgred, lepo vodiš beleške. „{{note}}“, zar ne?",
+        "en": "By the way, you keep neat notes. \"{{note}}\", right?"
+      },
+      "ifFlag": "ranEchoTool"
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Kako on zna šta piše u tvojim beleškama?!",
+        "en": "How does he know what's in your notes?!"
+      },
+      "ifFlag": "ranEchoTool"
+    }
+  ],
+  "steps": [
+    {
+      "id": "count",
+      "done": {
+        "event": "command",
+        "name": "uniq",
+        "argIncludes": "-c",
+        "lineIncludes": "sort"
+      },
+      "hints": [
+        {
+          "sr": "Ko se sve prijavljuje na ovaj server?",
+          "en": "Who logs in to this server?"
+        },
+        {
+          "sr": "Izdvoji IP adrese i prebroj ih.",
+          "en": "Extract the IP addresses and count them."
+        },
+        {
+          "sr": "`grep Accepted /tmp/auth.log | awk '{print $9, $11}' | sort | uniq -c`",
+          "en": "`grep Accepted /tmp/auth.log | awk '{print $9, $11}' | sort | uniq -c`"
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Toliko redova... Možeš li nekako da ih prebrojiš po tome ko je ulazio?",
+          "en": "So many lines... Can you somehow count them by who logged in?"
+        }
+      }
+    },
+    {
+      "id": "match",
+      "done": {
+        "any": [
+          {
+            "event": "command",
+            "name": "grep",
+            "argIncludes": "198.51.100.77"
+          },
+          {
+            "event": "command",
+            "name": "grep",
+            "argIncludes": "ilic",
+            "lineIncludes": "auth.log"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "sr": "Odakle ti je poznata neka od ovih adresa?",
+          "en": "Does one of these addresses look familiar?"
+        },
+        {
+          "sr": "Pogledaj `notes`: odakle je Echov alat?",
+          "en": "Check `notes`: where did Echo's tool come from?"
+        },
+        {
+          "sr": "`grep 198.51.100.77 /tmp/auth.log`",
+          "en": "`grep 198.51.100.77 /tmp/auth.log`"
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Čekaj, zar nije Echo poslao link sa nekim brojevima? Uporedi ih sa ovim adresama.",
+          "en": "Wait, didn't Echo send a link with some numbers? Compare them with these addresses."
+        }
+      }
+    },
+    {
+      "id": "who",
+      "done": {
+        "event": "submit",
+        "accept": [
+          "d.ilic",
+          "dejan ilić",
+          "dejan ilic",
+          "ilic"
+        ]
+      },
+      "hints": [
+        {
+          "sr": "Ko je korisnik d.ilic?",
+          "en": "Who is the user d.ilic?"
+        },
+        {
+          "sr": "Korisnici sistema su u `/etc/passwd`.",
+          "en": "The system users are in `/etc/passwd`."
+        },
+        {
+          "sr": "`grep d.ilic /etc/passwd`, pa `submit d.ilic`",
+          "en": "`grep d.ilic /etc/passwd`, then `submit d.ilic`"
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Korisničko ime je jedno, ali ko je to stvarno? Sigurno negde piše puno ime.",
+          "en": "A username is one thing, but who is it really? The full name must be written somewhere."
+        }
+      }
+    }
+  ],
+  "goal": "who",
+  "outro": [
+    {
+      "from": "Echo",
+      "text": {
+        "sr": "Pametan si. Šteta.",
+        "en": "You are clever. Pity."
+      }
+    },
+    {
+      "from": "Echo",
+      "text": {
+        "sr": "Još možeš da izađeš iz ovoga čist. Obriši logove i zaboravi Anu.",
+        "en": "You can still walk away clean. Delete the logs and forget Ana."
+      },
+      "delayMs": 20000
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Ne veruj mu. Moramo do Perićke.",
+        "en": "Don't trust him. We have to get to Perić."
+      }
+    }
+  ],
+  "lesson": {
+    "did": {
+      "sr": "Cevima (`|`) si spojio `grep`, `awk`, `sort` i `uniq` i iz 400 redova loga izvukao jednu osobu.",
+      "en": "You chained `grep`, `awk`, `sort` and `uniq` with pipes (`|`) and pulled one person out of 400 log lines."
+    },
+    "real": {
+      "sr": "Logovi pokazuju ko, kada i odakle pristupa sistemu. Tako se otkrivaju i napadači i ljudi iznutra.",
+      "en": "Logs show who accesses a system, when and from where. That is how both attackers and insiders are found."
+    },
+    "defend": {
+      "sr": "Šalji logove na centralni server koji napadač ne može da izbriše i redovno ih pregledaj.",
+      "en": "Ship logs to a central server that an attacker cannot wipe, and review them regularly."
+    }
+  }
+}

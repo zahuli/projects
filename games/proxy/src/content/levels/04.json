@@ -1,0 +1,361 @@
+{
+  "id": 4,
+  "act": 2,
+  "title": {
+    "sr": "Hub 9",
+    "en": "Hub 9"
+  },
+  "objective": {
+    "sr": "Mapiraj mrežu u Hub 9: pronađi server 10.0.9.14 i saznaj koje servise nude server i štampač.",
+    "en": "Map the Hub 9 network: find the server 10.0.9.14 and learn which services the server and the printer offer."
+  },
+  "start": {
+    "host": "laptop",
+    "user": "{{nick}}",
+    "cwd": "/home/{{nick}}"
+  },
+  "clock": "2026-11-12T18:30:00",
+  "unlocks": [
+    "ip",
+    "ping",
+    "nmap"
+  ],
+  "machines": {
+    "laptop": {
+      "ips": [
+        "10.0.9.37"
+      ]
+    },
+    "hub9-router": {
+      "hostname": "hub9-router",
+      "ips": [
+        "10.0.9.1"
+      ],
+      "os": "Linux hub9-router 5.4.0 #1 SMP mips GNU/Linux",
+      "latency": "0.0021",
+      "users": {
+        "root": {
+          "uid": 0,
+          "home": "/root",
+          "groups": [
+            "root"
+          ]
+        }
+      },
+      "fs": {
+        "type": "dir",
+        "children": {}
+      },
+      "services": [
+        {
+          "port": 53,
+          "proto": "tcp",
+          "name": "domain",
+          "version": "dnsmasq 2.86"
+        },
+        {
+          "port": 80,
+          "proto": "tcp",
+          "name": "http",
+          "version": "uhttpd 1.0",
+          "http": {
+            "/": {
+              "status": 403,
+              "body": "<!DOCTYPE html>\n<html>\n<head><title>Hub 9 Router</title></head>\n<body>\n<h1>Hub 9 Router</h1>\n<p>Login required.</p>\n</body>\n</html>\n"
+            }
+          }
+        }
+      ]
+    },
+    "hub9-srv": {
+      "hostname": "hub9-srv",
+      "ips": [
+        "10.0.9.14"
+      ],
+      "os": "Linux hub9-srv 5.15.0-91-generic #101-Ubuntu SMP x86_64 GNU/Linux",
+      "latency": "0.0043",
+      "users": {
+        "root": {
+          "uid": 0,
+          "home": "/root",
+          "groups": [
+            "root"
+          ]
+        },
+        "ana": {
+          "password": "Sava!Most88",
+          "uid": 1001,
+          "home": "/home/ana",
+          "groups": [
+            "ana"
+          ],
+          "gecos": "Ana Kovac"
+        }
+      },
+      "services": [
+        {
+          "port": 22,
+          "proto": "tcp",
+          "name": "ssh",
+          "version": "OpenSSH 8.9p1 Ubuntu 3ubuntu0.6"
+        }
+      ],
+      "fs": {
+        "type": "dir",
+        "children": {
+          "home": {
+            "type": "dir",
+            "children": {
+              "ana": {
+                "type": "dir",
+                "children": {}
+              }
+            }
+          },
+          "tmp": {
+            "type": "dir",
+            "mode": "drwxrwxrwt",
+            "children": {}
+          }
+        }
+      }
+    },
+    "hub9-printer": {
+      "hostname": "hub9-printer",
+      "ips": [
+        "10.0.9.22"
+      ],
+      "os": "Linux hub9-printer 3.10.0 #1 armv7l GNU/Linux",
+      "latency": "0.0061",
+      "users": {
+        "root": {
+          "uid": 0,
+          "home": "/root",
+          "groups": [
+            "root"
+          ]
+        }
+      },
+      "fs": {
+        "type": "dir",
+        "children": {}
+      },
+      "services": [
+        {
+          "port": 80,
+          "proto": "tcp",
+          "name": "http",
+          "version": "LaserPrint embedded httpd 2.1",
+          "http": {
+            "/": {
+              "status": 200,
+              "body": "<!DOCTYPE html>\n<html>\n<head><title>LaserPrint 4040 Web panel</title></head>\n<body>\n<h1>LaserPrint 4040 Web panel</h1>\n<ul>\n  <li><a href=\"/status\">/status</a></li>\n  <li><a href=\"/jobs\">/jobs</a></li>\n</ul>\n</body>\n</html>\n"
+            },
+            "/status": {
+              "status": 200,
+              "body": "Model: LaserPrint 4040\nToner: 34%\nPaper: OK\nAdmin password: not set\nJob history: ON\n"
+            },
+            "/jobs": {
+              "status": 200,
+              "body": "ID    User     Document                     Time\n1040  marija   racun_novembar.pdf           2026-11-05 17:02\n1043  ana      hub9_server_pristup.pdf      2026-11-05 18:47\n1044  goran    prezentacija_v3.pdf          2026-11-05 19:15\n"
+            },
+            "/jobs/1040": {
+              "status": 200,
+              "body": {
+                "sr": "Text preview (OCR):\nRačun za novembar. Članarina, sto broj 4.\n",
+                "en": "Text preview (OCR):\nInvoice for November. Membership, desk number 4.\n"
+              }
+            },
+            "/jobs/1043": {
+              "status": 200,
+              "body": {
+                "sr": "Text preview (OCR):\nHub 9 interni server.\nKorisnik: ana.\nPrivremena lozinka: Sava!Most88\nPromeniti posle prve prijave!\n",
+                "en": "Text preview (OCR):\nHub 9 internal server.\nUser: ana.\nTemporary password: Sava!Most88\nChange after first login!\n"
+              }
+            },
+            "/jobs/1044": {
+              "status": 200,
+              "body": {
+                "sr": "Text preview (OCR):\nPrezentacija v3. Hvala na pažnji!\n",
+                "en": "Text preview (OCR):\nPresentation v3. Thank you for your attention!\n"
+              }
+            }
+          }
+        },
+        {
+          "port": 9100,
+          "proto": "tcp",
+          "name": "jetdirect",
+          "version": ""
+        }
+      ]
+    },
+    "marija-phone": {
+      "hostname": "marija-phone",
+      "ips": [
+        "10.0.9.51"
+      ],
+      "os": "Linux marija-phone 5.10.0 #1 aarch64 Android",
+      "latency": "0.031",
+      "users": {
+        "root": {
+          "uid": 0,
+          "home": "/root",
+          "groups": [
+            "root"
+          ]
+        }
+      },
+      "fs": {
+        "type": "dir",
+        "children": {}
+      },
+      "services": []
+    }
+  },
+  "discoveries": [
+    {
+      "match": "hub9-printer (10.0.9.22)",
+      "note": {
+        "sr": "štampač u Hub 9: 10.0.9.22",
+        "en": "Hub 9 printer: 10.0.9.22"
+      }
+    }
+  ],
+  "intro": [
+    {
+      "from": "Sistem",
+      "text": {
+        "sr": "Hub 9, Dorćol. Laptop je na mreži Hub9-Guest. Sto pored prozora je slobodan.",
+        "en": "Hub 9, Dorćol. The laptop is on the Hub9-Guest network. The table by the window is free."
+      }
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Evo nas. Kupio sam kafu da ne gledaju čudno. Taj server 10.0.9.14 je negde ovde?",
+        "en": "Here we are. I bought coffee so nobody stares. That server, 10.0.9.14, is somewhere here?"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "whereami",
+      "done": {
+        "event": "command",
+        "name": "ip"
+      },
+      "hints": [
+        {
+          "sr": "Prvo saznaj svoju adresu na ovoj mreži.",
+          "en": "First, find out your own address on this network."
+        },
+        {
+          "sr": "`ip a` prikazuje mrežne interfejse.",
+          "en": "`ip a` shows the network interfaces."
+        },
+        {
+          "sr": "`ip a`: tvoja adresa je 10.0.9.37/24, znači mreža je 10.0.9.0/24.",
+          "en": "`ip a`: your address is 10.0.9.37/24, so the network is 10.0.9.0/24."
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Koju adresu smo mi dobili na ovom Wi-Fi-ju? Od toga se valjda kreće.",
+          "en": "Which address did we get on this Wi-Fi? I guess that is where you start."
+        }
+      }
+    },
+    {
+      "id": "sweep",
+      "done": {
+        "event": "scan",
+        "host": "hub9-router"
+      },
+      "hints": [
+        {
+          "sr": "Koji su još uređaji ovde?",
+          "en": "What other devices are here?"
+        },
+        {
+          "sr": "`nmap` ima opciju samo za otkrivanje uređaja.",
+          "en": "`nmap` has an option for device discovery only."
+        },
+        {
+          "sr": "`nmap -sn 10.0.9.0/24`",
+          "en": "`nmap -sn 10.0.9.0/24`"
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Ovde je bar pet ljudi za laptopovima. Možeš li da vidiš šta je sve na mreži?",
+          "en": "There are at least five people with laptops here. Can you see everything on the network?"
+        }
+      }
+    },
+    {
+      "id": "services",
+      "done": {
+        "all": [
+          {
+            "event": "scan",
+            "host": "hub9-srv",
+            "versions": true
+          },
+          {
+            "event": "scan",
+            "host": "hub9-printer",
+            "versions": true
+          }
+        ]
+      },
+      "hints": [
+        {
+          "sr": "Šta rade server i štampač?",
+          "en": "What do the server and the printer do?"
+        },
+        {
+          "sr": "`nmap -sV` otkriva servise.",
+          "en": "`nmap -sV` detects services."
+        },
+        {
+          "sr": "`nmap -sV 10.0.9.14`, pa isto za štampač: `nmap -sV 10.0.9.22`",
+          "en": "`nmap -sV 10.0.9.14`, then the same for the printer: `nmap -sV 10.0.9.22`"
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Dobro, server i štampač. Na šta oni odgovaraju kad ih pitaš?",
+          "en": "OK, a server and a printer. What do they answer to when you ask?"
+        }
+      }
+    }
+  ],
+  "goal": "services",
+  "outro": [
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Server traži lozinku, a nemamo je. Ana je sve štampala, uvek. Vidi taj štampač.",
+        "en": "The server wants a password and we don't have it. Ana printed everything, always. Check that printer."
+      }
+    }
+  ],
+  "lesson": {
+    "did": {
+      "sr": "Otkrio si uređaje na mreži sa `nmap -sn` i njihove servise sa `nmap -sV`.",
+      "en": "You discovered the devices on the network with `nmap -sn` and their services with `nmap -sV`."
+    },
+    "real": {
+      "sr": "Mapiranje mreže je prvi korak i napadača i administratora. Skeniranje tuđe mreže bez dozvole je u mnogim zemljama zabranjeno.",
+      "en": "Mapping a network is the first step for attackers and administrators alike. Scanning a network without permission is illegal in many countries."
+    },
+    "defend": {
+      "sr": "Odvoji gostujuću Wi-Fi mrežu od servera i uređaja i ugasi servise koji ti ne trebaju.",
+      "en": "Separate the guest Wi-Fi from servers and devices, and turn off services you do not need."
+    }
+  }
+}

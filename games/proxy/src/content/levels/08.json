@@ -1,0 +1,227 @@
+{
+  "id": 8,
+  "act": 3,
+  "title": {
+    "sr": "Baza",
+    "en": "The Database"
+  },
+  "objective": {
+    "sr": "Pronađi u Halcyonovoj bazi zapise o kretanju Aninog telefona.",
+    "en": "Find the records of Ana's phone movements in Halcyon's database."
+  },
+  "start": {
+    "host": "laptop",
+    "user": "{{nick}}",
+    "cwd": "/home/{{nick}}"
+  },
+  "clock": "2026-11-12T20:12:00",
+  "unlocks": [
+    "mysql"
+  ],
+  "machines": {},
+  "discoveries": [
+    {
+      "match": "| Ana Kovač",
+      "note": {
+        "sr": "Anin uređaj u bazi: a7f3-22c1",
+        "en": "Ana's device in the database: a7f3-22c1"
+      }
+    },
+    {
+      "match": "2026-11-09 23:41:00",
+      "note": {
+        "sr": "Anin telefon poslednji put: 9.11. u 23:41, 44.8536, 20.3912 (Zemun)",
+        "en": "Ana's phone last seen: 9 Nov 23:41, 44.8536, 20.3912 (Zemun)"
+      }
+    },
+    {
+      "match": "novinarka - prioritet",
+      "note": {
+        "sr": "Praćenje naručio v.lazic",
+        "en": "The tracking was ordered by v.lazic"
+      }
+    },
+    {
+      "match": "journalist - priority",
+      "note": {
+        "sr": "Praćenje naručio v.lazic",
+        "en": "The tracking was ordered by v.lazic"
+      }
+    }
+  ],
+  "intro": [
+    {
+      "from": "Echo",
+      "text": {
+        "sr": "Baza govori jezikom SQL. Prvo pogledaj koje tabele postoje, pa pitaj za Anu.",
+        "en": "The database speaks SQL. First see which tables exist, then ask about Ana."
+      }
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Ana je imala Novu X2 i neku aplikaciju za vremensku prognozu. Stalno ju je gledala.",
+        "en": "Ana had a Nova X2 and some weather app. She checked it all the time."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "connect",
+      "done": {
+        "event": "login",
+        "host": "halcyon-app",
+        "user": "reporting"
+      },
+      "hints": [
+        {
+          "sr": "Imaš korisnika, lozinku i adresu baze.",
+          "en": "You have the user, the password and the address of the database."
+        },
+        {
+          "sr": "`mysql -h <adresa> -u <korisnik> -p`",
+          "en": "`mysql -h <address> -u <user> -p`"
+        },
+        {
+          "sr": "`mysql -h 203.0.113.50 -u reporting -p` (lozinka je u `notes`)",
+          "en": "`mysql -h 203.0.113.50 -u reporting -p` (the password is in `notes`)"
+        }
+      ],
+      "nudge": {
+        "from": "Echo",
+        "text": {
+          "sr": "Imaš sve iz onog config fajla. Poveži se.",
+          "en": "You have everything from that config file. Connect."
+        }
+      }
+    },
+    {
+      "id": "explore",
+      "done": {
+        "event": "sql",
+        "textIncludes": "show tables"
+      },
+      "hints": [
+        {
+          "sr": "Pogledaj šta ima u bazi.",
+          "en": "See what is in the database."
+        },
+        {
+          "sr": "Prvo `USE halcyon_prod;`",
+          "en": "First, `USE halcyon_prod;`"
+        },
+        {
+          "sr": "`USE halcyon_prod;` pa `SHOW TABLES;`",
+          "en": "`USE halcyon_prod;` then `SHOW TABLES;`"
+        }
+      ],
+      "nudge": {
+        "from": "Echo",
+        "text": {
+          "sr": "Baza je halcyon_prod. Traži joj spisak tabela.",
+          "en": "The database is halcyon_prod. Ask it for a list of tables."
+        }
+      }
+    },
+    {
+      "id": "find-ana",
+      "done": {
+        "event": "sql",
+        "tableIncludes": "devices",
+        "textIncludes": [
+          "kovac",
+          "'ana",
+          "a7f3-22c1"
+        ]
+      },
+      "hints": [
+        {
+          "sr": "Nađi Anin telefon.",
+          "en": "Find Ana's phone."
+        },
+        {
+          "sr": "Tabela `devices` ima ime vlasnika.",
+          "en": "The `devices` table has the owner name."
+        },
+        {
+          "sr": "`SELECT * FROM devices WHERE owner_name = 'Ana Kovač';`",
+          "en": "`SELECT * FROM devices WHERE owner_name = 'Ana Kovač';`"
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Piše li negde njeno ime? Ana Kovač, telefon Nova X2.",
+          "en": "Is her name in there? Ana Kovač, phone Nova X2."
+        }
+      }
+    },
+    {
+      "id": "track",
+      "done": {
+        "event": "sql",
+        "tableIncludes": "tracking",
+        "textIncludes": "a7f3-22c1"
+      },
+      "hints": [
+        {
+          "sr": "Gde je bio taj telefon?",
+          "en": "Where has that phone been?"
+        },
+        {
+          "sr": "Tabela `tracking`, poslednji zapisi prvi.",
+          "en": "The `tracking` table, latest records first."
+        },
+        {
+          "sr": "`SELECT ts, lat, lon FROM tracking WHERE device_id = 'a7f3-22c1' ORDER BY ts DESC LIMIT 10;`",
+          "en": "`SELECT ts, lat, lon FROM tracking WHERE device_id = 'a7f3-22c1' ORDER BY ts DESC LIMIT 10;`"
+        }
+      ],
+      "nudge": {
+        "from": "Echo",
+        "text": {
+          "sr": "Imaš oznaku uređaja. Tabela tracking zna gde je bio, do minuta.",
+          "en": "You have the device id. The tracking table knows where it was, to the minute."
+        }
+      }
+    }
+  ],
+  "goal": "track",
+  "outro": [
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Te koordinate su industrijska zona u Zemunu. Šta ona radi tamo?",
+        "en": "Those coordinates are an industrial zone in Zemun. What is she doing there?"
+      }
+    },
+    {
+      "from": "Echo",
+      "text": {
+        "sr": "Pre nego što bilo šta uradiš, treba ti pristup njihovim logovima. Tamo je sve.",
+        "en": "Before you do anything, you need access to their logs. Everything is there."
+      }
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Pogledaj i tabelu `requests` ako stigneš. Neko je ovo morao da naruči.",
+        "en": "Look at the `requests` table too if you can. Somebody must have ordered this."
+      }
+    }
+  ],
+  "lesson": {
+    "did": {
+      "sr": "Povezao si se na bazu i SQL upitima izdvojio kretanje jednog telefona iz 40.000 zapisa.",
+      "en": "You connected to a database and used SQL queries to pick one phone out of 40,000 records."
+    },
+    "real": {
+      "sr": "Podaci o lokaciji otkrivaju gde neko živi, radi i spava, čak i kad u tabeli nema imena.",
+      "en": "Location data reveals where someone lives, works and sleeps, even when the table holds no names."
+    },
+    "defend": {
+      "sr": "Proveri koje aplikacije imaju dozvolu za lokaciju i ukini je svima kojima ne treba.",
+      "en": "Check which apps have location permission and revoke it for every app that does not need it."
+    }
+  }
+}

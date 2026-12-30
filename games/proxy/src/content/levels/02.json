@@ -1,0 +1,153 @@
+{
+  "id": 2,
+  "act": 1,
+  "title": {
+    "sr": "Skriveni tragovi",
+    "en": "Hidden Traces"
+  },
+  "objective": {
+    "sr": "Pronađi adresu servera na koji se Ana povezivala.",
+    "en": "Find the address of the server Ana was connecting to."
+  },
+  "start": {
+    "host": "laptop",
+    "user": "{{nick}}",
+    "cwd": "/mnt/ana-backup"
+  },
+  "clock": "2026-11-12T16:20:00",
+  "unlocks": [
+    "ls -a",
+    "grep",
+    "history"
+  ],
+  "machines": {},
+  "discoveries": [
+    {
+      "match": "10.0.9.14",
+      "note": {
+        "sr": "server 10.0.9.14, korisnik ana",
+        "en": "server 10.0.9.14, user ana"
+      }
+    },
+    {
+      "match": "predaja@192.0.2.66",
+      "note": {
+        "sr": "Perić: predaja@192.0.2.66, folder /inbox/",
+        "en": "Perić: predaja@192.0.2.66, folder /inbox/"
+      }
+    }
+  ],
+  "intro": [
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Ana je uvek govorila da najvažnije stvari ne stoje na vidnom mestu.",
+        "en": "Ana always said the most important things are never left in plain sight."
+      }
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Sećam se da je radila na nekom serveru. Možeš li da saznaš kom?",
+        "en": "I remember her working on some server. Can you find out which one?"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "hidden",
+      "done": {
+        "any": [
+          {
+            "event": "command",
+            "name": "ls",
+            "argIncludes": "-a"
+          },
+          {
+            "event": "command",
+            "name": "ls",
+            "argIncludes": "-la"
+          },
+          {
+            "event": "command",
+            "name": "ls",
+            "argIncludes": "-al"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "sr": "Na Linuxu neki fajlovi ne žele da budu viđeni.",
+          "en": "On Linux some files do not want to be seen."
+        },
+        {
+          "sr": "Fajlovi koji počinju tačkom su skriveni. `ls` ima opciju za njih.",
+          "en": "Files starting with a dot are hidden. `ls` has an option for them."
+        },
+        {
+          "sr": "`ls -a`",
+          "en": "`ls -a`"
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Pravila mi je skrivene foldere još kad smo bili klinci. Možda i ovde ima nešto skriveno?",
+          "en": "She made hidden folders for me when we were kids. Maybe something is hidden here too?"
+        }
+      }
+    },
+    {
+      "id": "ssh-line",
+      "done": {
+        "event": "outputIncludes",
+        "text": "10.0.9.14"
+      },
+      "hints": [
+        {
+          "sr": "Shell pamti komande koje je Ana kucala.",
+          "en": "The shell remembers the commands Ana typed."
+        },
+        {
+          "sr": "Istorija je u `.bash_history`. Pretraži je sa `grep`.",
+          "en": "The history is in `.bash_history`. Search it with `grep`."
+        },
+        {
+          "sr": "`grep ssh .bash_history` (iz foldera `/mnt/ana-backup`)",
+          "en": "`grep ssh .bash_history` (from `/mnt/ana-backup`)"
+        }
+      ],
+      "nudge": {
+        "from": "Marko",
+        "text": {
+          "sr": "Zar računar ne pamti šta je neko kucao? Tako su u nekoj seriji uhvatili lopova.",
+          "en": "Doesn't a computer remember what someone typed? That's how they caught the thief in some show."
+        }
+      }
+    }
+  ],
+  "goal": "ssh-line",
+  "outro": [
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "10.0.9.14? To nije njen kućni server. Možda mejl zna više. Imam njene slike sa Bobijem ako ti trebaju.",
+        "en": "10.0.9.14? That's not her home server. Maybe her email knows more. I have her photos with Bobi if you need them."
+      }
+    }
+  ],
+  "lesson": {
+    "did": {
+      "sr": "Prikazao si skrivene fajlove sa `ls -a` i pretražio istoriju komandi sa `grep`.",
+      "en": "You revealed hidden files with `ls -a` and searched the command history with `grep`."
+    },
+    "real": {
+      "sr": "Skriveni fajlovi nisu zaštićeni, samo se ne prikazuju. Istorija komandi otkriva servere, korisnike, a ponekad i lozinke.",
+      "en": "Hidden files are not protected, just not shown. Command history reveals servers, users and sometimes even passwords."
+    },
+    "defend": {
+      "sr": "Ne kucaj lozinke direktno u komande i čisti istoriju na deljenim mašinama.",
+      "en": "Never type passwords directly into commands, and clear the history on shared machines."
+    }
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "id": 7,
+  "act": 3,
+  "title": {
+    "sr": "Izlog",
+    "en": "The Shop Window"
+  },
+  "objective": {
+    "sr": "Pronađi pristupne podatke za Halcyonovu bazu. Kreni od njihovog sajta, halcyon-data.net.",
+    "en": "Find the credentials for Halcyon's database. Start with their website, halcyon-data.net."
+  },
+  "start": {
+    "host": "laptop",
+    "user": "{{nick}}",
+    "cwd": "/home/{{nick}}"
+  },
+  "clock": "2026-11-12T19:40:00",
+  "unlocks": [
+    "curl -I"
+  ],
+  "machines": {
+    "halcyon-app": {
+      "hostname": "halcyon-app",
+      "ips": [
+        "203.0.113.50"
+      ],
+      "os": "Linux halcyon-app 5.15.0-91-generic #101-Ubuntu SMP x86_64 GNU/Linux",
+      "latency": "0.012",
+      "db": "halcyon",
+      "users": {
+        "root": {
+          "uid": 0,
+          "home": "/root",
+          "groups": [
+            "root"
+          ]
+        },
+        "reporting": {
+          "password": "Halcyon_R3p0rt!",
+          "uid": 1003,
+          "home": "/home/reporting",
+          "groups": [
+            "reporting"
+          ],
+          "gecos": "Reporting"
+        },
+        "d.ilic": {
+          "uid": 1004,
+          "home": "/home/d.ilic",
+          "groups": [
+            "d.ilic",
+            "adm"
+          ],
+          "gecos": "Dejan Ilic,Security Ops,,"
+        },
+        "v.lazic": {
+          "uid": 1002,
+          "home": "/home/v.lazic",
+          "groups": [
+            "v.lazic",
+            "adm"
+          ],
+          "gecos": "Viktor Lazic,Head of Security,,"
+        }
+      },
+      "fs": {
+        "type": "dir",
+        "children": {
+          "home": {
+            "type": "dir",
+            "children": {
+              "reporting": {
+                "type": "dir",
+                "children": {}
+              },
+              "d.ilic": {
+                "type": "dir",
+                "children": {}
+              },
+              "v.lazic": {
+                "type": "dir",
+                "mode": "drwx------",
+                "children": {}
+              }
+            }
+          },
+          "tmp": {
+            "type": "dir",
+            "mode": "drwxrwxrwt",
+            "children": {}
+          }
+        }
+      },
+      "services": [
+        {
+          "port": 22,
+          "proto": "tcp",
+          "name": "ssh",
+          "version": "OpenSSH 8.9p1 Ubuntu 3ubuntu0.6"
+        },
+        {
+          "port": 80,
+          "proto": "tcp",
+          "name": "http",
+          "version": "nginx/1.18.0 (Ubuntu)",
+          "http": {
+            "/": {
+              "status": 200,
+              "headers": {
+                "X-Powered-By": "PHP/7.4.3"
+              },
+              "body": {
+                "sr": "<!DOCTYPE html>\n<html>\n<head><title>Halcyon Data</title></head>\n<body>\n<h1>Halcyon Data</h1>\n<p>Razumemo kretanje. 1.200 uređaja, 40+ partnerskih aplikacija.</p>\n<p>Vaša privatnost nam je važna.</p>\n<!-- TODO: skloniti /backup/ pre revizije - m.savic -->\n</body>\n</html>\n",
+                "en": "<!DOCTYPE html>\n<html>\n<head><title>Halcyon Data</title></head>\n<body>\n<h1>Halcyon Data</h1>\n<p>We understand movement. 1,200 devices, 40+ partner apps.</p>\n<p>Your privacy matters to us.</p>\n<!-- TODO: remove /backup/ before the audit - m.savic -->\n</body>\n</html>\n"
+              }
+            },
+            "/robots.txt": {
+              "status": 200,
+              "body": "User-agent: *\nDisallow: /admin/\nDisallow: /backup/\n"
+            },
+            "/admin/": {
+              "status": 403,
+              "body": "<html>\n<head><title>403 Forbidden</title></head>\n<body>\n<center><h1>403 Forbidden</h1></center>\n<hr><center>nginx/1.18.0</center>\n</body>\n</html>\n"
+            },
+            "/backup/": {
+              "status": 200,
+              "body": "<html>\n<head><title>Index of /backup/</title></head>\n<body>\n<h1>Index of /backup/</h1><hr><pre>\n<a href=\"../\">../</a>\n<a href=\"config.php.bak\">config.php.bak</a>          30-Oct-2026 02:10     214\n<a href=\"db_2026-10.sql.gz\">db_2026-10.sql.gz</a>       31-Oct-2026 03:00     18M\n</pre><hr></body>\n</html>\n"
+            },
+            "/backup/config.php.bak": {
+              "status": 200,
+              "body": {
+                "sr": "<?php\n// stari config, NE KORISTITI - prebačeno na vault\ndefine('DB_HOST', '203.0.113.50');\ndefine('DB_PORT', 3306);\ndefine('DB_USER', 'reporting');\ndefine('DB_PASS', 'Halcyon_R3p0rt!');\ndefine('DB_NAME', 'halcyon_prod');\n",
+                "en": "<?php\n// old config, DO NOT USE - moved to vault\ndefine('DB_HOST', '203.0.113.50');\ndefine('DB_PORT', 3306);\ndefine('DB_USER', 'reporting');\ndefine('DB_PASS', 'Halcyon_R3p0rt!');\ndefine('DB_NAME', 'halcyon_prod');\n"
+              }
+            },
+            "/backup/db_2026-10.sql.gz": {
+              "status": 403,
+              "body": "<html>\n<head><title>403 Forbidden</title></head>\n<body>\n<center><h1>403 Forbidden</h1></center>\n<hr><center>nginx/1.18.0</center>\n</body>\n</html>\n"
+            },
+            "/upload/ana": {
+              "status": 403,
+              "body": "<html>\n<head><title>403 Forbidden</title></head>\n<body>\n<center><h1>403 Forbidden</h1></center>\n</body>\n</html>\n"
+            }
+          },
+          "vhosts": {
+            "hub9-coworking.co": {
+              "/": {
+                "status": 200,
+                "body": {
+                  "sr": "<!DOCTYPE html>\n<html>\n<head><title>Hub 9</title></head>\n<body>\n<h1>Hub 9</h1>\n<p>Stranica je u izradi.</p>\n</body>\n</html>\n",
+                  "en": "<!DOCTYPE html>\n<html>\n<head><title>Hub 9</title></head>\n<body>\n<h1>Hub 9</h1>\n<p>Page under construction.</p>\n</body>\n</html>\n"
+                }
+              }
+            }
+          }
+        },
+        {
+          "port": 3306,
+          "proto": "tcp",
+          "name": "mysql",
+          "version": "MySQL 8.0.35"
+        }
+      ]
+    }
+  },
+  "discoveries": [
+    {
+      "match": "Halcyon_R3p0rt!",
+      "note": {
+        "sr": "Halcyon baza: 203.0.113.50:3306, korisnik reporting, lozinka Halcyon_R3p0rt!, baza halcyon_prod",
+        "en": "Halcyon database: 203.0.113.50:3306, user reporting, password Halcyon_R3p0rt!, database halcyon_prod"
+      }
+    }
+  ],
+  "intro": [
+    {
+      "from": "Echo",
+      "text": {
+        "sr": "Firme najviše kažu o sebi kad misle da niko ne gleda. Kreni od sajta.",
+        "en": "Companies reveal the most when they think nobody is looking. Start with the website."
+      }
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Izgleda kao svaki drugi sajt. „Vaša privatnost nam je važna.“ Ma daj.",
+        "en": "Looks like any other site. \"Your privacy matters to us.\" Come on."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "recon",
+      "done": {
+        "event": "http",
+        "host": "halcyon-app"
+      },
+      "hints": [
+        {
+          "sr": "Pogledaj njihov sajt.",
+          "en": "Look at their website."
+        },
+        {
+          "sr": "`curl http://halcyon-data.net/`",
+          "en": "`curl http://halcyon-data.net/`"
+        },
+        {
+          "sr": "`curl http://halcyon-data.net/`. Probaj i `curl -I http://halcyon-data.net/` da vidiš zaglavlja.",
+          "en": "`curl http://halcyon-data.net/`. Also try `curl -I http://halcyon-data.net/` to see the headers."
+        }
+      ],
+      "nudge": {
+        "from": "Echo",
+        "text": {
+          "sr": "Sajt im je halcyon-data.net. Čitaj ga kao mašina, ne kao kupac.",
+          "en": "Their site is halcyon-data.net. Read it like a machine, not like a customer."
+        }
+      }
+    },
+    {
+      "id": "robots",
+      "done": {
+        "event": "http",
+        "host": "halcyon-app",
+        "path": "/robots.txt"
+      },
+      "hints": [
+        {
+          "sr": "Sajtovi ponekad sami kažu šta kriju.",
+          "en": "Websites sometimes tell you what they hide."
+        },
+        {
+          "sr": "Postoji standardni fajl za pretraživače.",
+          "en": "There is a standard file for search engines."
+        },
+        {
+          "sr": "`curl http://halcyon-data.net/robots.txt`",
+          "en": "`curl http://halcyon-data.net/robots.txt`"
+        }
+      ],
+      "nudge": {
+        "from": "Echo",
+        "text": {
+          "sr": "Postoji fajl koji pretraživačima kaže gde da ne gledaju. Pogledaj baš tamo.",
+          "en": "There is a file that tells search engines where not to look. Look exactly there."
+        }
+      }
+    },
+    {
+      "id": "config",
+      "done": {
+        "event": "http",
+        "host": "halcyon-app",
+        "path": "/backup/config.php.bak"
+      },
+      "hints": [
+        {
+          "sr": "Neko je ostavio rezervne kopije.",
+          "en": "Somebody left backups lying around."
+        },
+        {
+          "sr": "Pogledaj folder `/backup/`.",
+          "en": "Look at the `/backup/` folder."
+        },
+        {
+          "sr": "`curl http://halcyon-data.net/backup/config.php.bak`",
+          "en": "`curl http://halcyon-data.net/backup/config.php.bak`"
+        }
+      ],
+      "nudge": {
+        "from": "Echo",
+        "text": {
+          "sr": "Rezervne kopije su kao rezervni ključ ispod otirača.",
+          "en": "Backups are like a spare key under the doormat."
+        }
+      },
+      "hint1Done": {
+        "event": "http",
+        "host": "halcyon-app",
+        "path": "/backup/"
+      }
+    }
+  ],
+  "goal": "config",
+  "outro": [
+    {
+      "from": "Echo",
+      "text": {
+        "sr": "Eto ti ključa. Baza je na istoj adresi, port 3306.",
+        "en": "There is your key. The database is at the same address, port 3306."
+      }
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Lozinka na javnom sajtu? I to je firma koja čuva tuđe podatke?",
+        "en": "A password on a public website? And this company looks after other people's data?"
+      }
+    }
+  ],
+  "lesson": {
+    "did": {
+      "sr": "Pregledao si sajt sa `curl`, pročitao `robots.txt` i našao zaboravljenu rezervnu kopiju konfiguracije.",
+      "en": "You examined a site with `curl`, read `robots.txt` and found a forgotten configuration backup."
+    },
+    "real": {
+      "sr": "`robots.txt` nije zaštita, nego javan spisak. Sve što stoji u web folderu može da pročita bilo ko.",
+      "en": "`robots.txt` is not protection, it is a public list. Anyone can read whatever sits in the web folder."
+    },
+    "defend": {
+      "sr": "Rezervne kopije drži van web foldera, lozinke u trezoru, a bazu nikad otvorenu prema internetu.",
+      "en": "Keep backups outside the web folder, passwords in a vault and the database never open to the internet."
+    }
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "id": 9,
+  "act": 3,
+  "title": {
+    "sr": "Ključevi",
+    "en": "The Keys"
+  },
+  "objective": {
+    "sr": "Dobij pristup logu /var/log/auth.log na serveru halcyon-app (203.0.113.50).",
+    "en": "Get access to the log /var/log/auth.log on the server halcyon-app (203.0.113.50)."
+  },
+  "start": {
+    "host": "laptop",
+    "user": "{{nick}}",
+    "cwd": "/home/{{nick}}"
+  },
+  "clock": "2026-11-12T21:04:11",
+  "unlocks": [
+    "echo",
+    "sudo",
+    "ps",
+    "crontab",
+    "find",
+    "sleep",
+    "cp",
+    "chmod"
+  ],
+  "machines": {
+    "halcyon-app": {
+      "crontab": [
+        {
+          "schedule": "*/5 * * * *",
+          "user": "root",
+          "command": "/opt/reports/nightly.sh"
+        }
+      ],
+      "ps": "root|622|0.0|0.4|sshd: /usr/sbin/sshd -D\nmysql|740|1.2|18.4|/usr/sbin/mysqld\nwww-data|811|0.1|0.9|nginx: worker process\nd.ilic|19877|0.0|0.2|tail -f /var/log/auth.log",
+      "fs": {
+        "type": "dir",
+        "children": {
+          "etc": {
+            "type": "dir",
+            "children": {
+              "hostname": {
+                "type": "file",
+                "content": "halcyon-app\n"
+              },
+              "crontab": {
+                "type": "file",
+                "content": "SHELL=/bin/bash\nPATH=/usr/sbin:/usr/bin:/sbin:/bin\n\n# m h dom mon dow user  command\n17 * * * * root cd / && run-parts --report /etc/cron.hourly\n*/5 * * * * root /opt/reports/nightly.sh\n"
+              },
+              "passwd": {
+                "type": "file",
+                "content": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nsshd:x:110:65534::/run/sshd:/usr/sbin/nologin\nmysql:x:112:117:MySQL Server,,,:/nonexistent:/bin/false\nv.lazic:x:1002:1002:Viktor Lazic,Head of Security,,:/home/v.lazic:/bin/bash\nreporting:x:1003:1003:Reporting,,,:/home/reporting:/bin/bash\nd.ilic:x:1004:1004:Dejan Ilic,Security Ops,,:/home/d.ilic:/bin/bash\n"
+              },
+              "shadow": {
+                "type": "file",
+                "content": "",
+                "mode": "-rw-r-----"
+              }
+            }
+          },
+          "home": {
+            "type": "dir",
+            "children": {
+              "reporting": {
+                "type": "dir",
+                "children": {
+                  "todo.txt": {
+                    "type": "file",
+                    "content": {
+                      "sr": "- srediti prava nad nightly.sh (m.savic)\n- promeniti lozinku, ista je kao za bazu\n",
+                      "en": "- fix permissions on nightly.sh (m.savic)\n- change password, it is the same as the database one\n"
+                    },
+                    "mtime": "2026-10-30T09:40:00"
+                  }
+                }
+              }
+            }
+          },
+          "opt": {
+            "type": "dir",
+            "children": {
+              "reports": {
+                "type": "dir",
+                "children": {
+                  "nightly.sh": {
+                    "type": "file",
+                    "content": "#!/bin/bash\n# nightly report, m.savic................\ncp /opt/reports/in/summary.txt /opt/reports/out/report.txt\nwc -l /opt/reports/in/summary.txt > /opt/reports/out/count.txt\nchmod 644 /opt/reports/out/report.txt\n",
+                    "mode": "-rwxrwxrwx",
+                    "mtime": "2026-10-30T02:10:00"
+                  },
+                  "in": {
+                    "type": "dir",
+                    "children": {
+                      "summary.txt": {
+                        "type": "file",
+                        "content": "date,rows\n2026-11-09,5712\n2026-11-10,5698\n2026-11-11,5731\n"
+                      }
+                    }
+                  },
+                  "out": {
+                    "type": "dir",
+                    "children": {}
+                  }
+                }
+              }
+            }
+          },
+          "root": {
+            "type": "dir",
+            "mode": "drwx------",
+            "children": {}
+          },
+          "tmp": {
+            "type": "dir",
+            "children": {
+              ".lock-reports": {
+                "type": "file",
+                "content": "",
+                "mode": "-rw-rw-rw-",
+                "mtime": "2026-11-12T03:00:00"
+              },
+              "export_test.csv": {
+                "type": "file",
+                "content": "device_id,ts\n",
+                "mode": "-rw-rw-rw-",
+                "mtime": "2026-11-02T14:12:00"
+              }
+            }
+          },
+          "var": {
+            "type": "dir",
+            "children": {
+              "log": {
+                "type": "dir",
+                "children": {
+                  "auth.log": {
+                    "type": "file",
+                    "content": "",
+                    "gen": "authlog",
+                    "mode": "-rw-r-----",
+                    "group": "adm",
+                    "mtime": "2026-11-12T21:04:00"
+                  },
+                  "reports.txt": {
+                    "type": "file",
+                    "content": "nightly.sh: ok\nnightly.sh: ok\n"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "discoveries": [
+    {
+      "match": "root /opt/reports/nightly.sh",
+      "note": {
+        "sr": "Na 5 minuta root pokreće /opt/reports/nightly.sh",
+        "en": "Every 5 minutes root runs /opt/reports/nightly.sh"
+      }
+    },
+    {
+      "match": "-rwxrwxrwx 1 root",
+      "note": {
+        "sr": "/opt/reports/nightly.sh sme da menja svako",
+        "en": "Anyone may modify /opt/reports/nightly.sh"
+      }
+    }
+  ],
+  "intro": [
+    {
+      "from": "Echo",
+      "text": {
+        "sr": "Log prijava je u /var/log/auth.log. Čita ga samo root. Uđi na server i smisli kako.",
+        "en": "The login log is /var/log/auth.log. Only root can read it. Get into the server and figure out how."
+      }
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Zar ne možemo odmah u Zemun? Dobro... dobro. Radi brzo.",
+        "en": "Can't we just go to Zemun right now? Fine... fine. Be quick."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "ssh-reuse",
+      "done": {
+        "event": "login",
+        "host": "halcyon-app",
+        "user": "reporting",
+        "service": "ssh"
+      },
+      "hints": [
+        {
+          "sr": "Ljudi vole da koriste istu lozinku.",
+          "en": "People love to reuse passwords."
+        },
+        {
+          "sr": "Server ima SSH. Probaj nalog iz baze.",
+          "en": "The server has SSH. Try the database account."
+        },
+        {
+          "sr": "`ssh reporting@203.0.113.50`, lozinka kao za bazu (vidi `notes`)",
+          "en": "`ssh reporting@203.0.113.50`, same password as the database (see `notes`)"
+        }
+      ],
+      "nudge": {
+        "from": "Echo",
+        "text": {
+          "sr": "Nalog reporting ima lozinku za bazu. Kladim se da nije smišljao drugu.",
+          "en": "The reporting account has a database password. I bet nobody came up with a second one."
+        }
+      }
+    },
+    {
+      "id": "check",
+      "done": {
+        "any": [
+          {
+            "event": "command",
+            "name": "sudo",
+            "argIncludes": "-l",
+            "anyCode": true,
+            "host": "halcyon-app"
+          },
+          {
+            "event": "command",
+            "name": "crontab",
+            "argIncludes": "-l",
+            "anyCode": true,
+            "host": "halcyon-app"
+          },
+          {
+            "event": "fileRead",
+            "host": "halcyon-app",
+            "path": "/etc/crontab"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "sr": "Šta sme ovaj nalog? Šta sistem radi sam?",
+          "en": "What may this account do? What does the system do on its own?"
+        },
+        {
+          "sr": "Proveri `sudo -l`, pa zakazane poslove.",
+          "en": "Check `sudo -l`, then the scheduled jobs."
+        },
+        {
+          "sr": "`cat /etc/crontab`",
+          "en": "`cat /etc/crontab`"
+        }
+      ],
+      "nudge": {
+        "from": "Echo",
+        "text": {
+          "sr": "Server nešto radi i kad niko nije prijavljen. Pogledaj raspored.",
+          "en": "The server does things even when nobody is logged in. Look at the schedule."
+        }
+      }
+    },
+    {
+      "id": "writable",
+      "done": {
+        "any": [
+          {
+            "event": "outputIncludes",
+            "text": "-rwxrwxrwx 1 root",
+            "cmd": "ls"
+          },
+          {
+            "event": "outputIncludes",
+            "text": "/opt/reports/nightly.sh",
+            "cmd": "find"
+          }
+        ]
+      },
+      "hints": [
+        {
+          "sr": "Ko sme da menja tu skriptu?",
+          "en": "Who may modify that script?"
+        },
+        {
+          "sr": "Pogledaj prava fajla.",
+          "en": "Look at the file's permissions."
+        },
+        {
+          "sr": "`ls -l /opt/reports/nightly.sh`. Svi smeju da pišu u nju.",
+          "en": "`ls -l /opt/reports/nightly.sh`. Everyone may write to it."
+        }
+      ],
+      "nudge": {
+        "from": "Echo",
+        "text": {
+          "sr": "Pogledaj prava nad tom skriptom. Slova r, w i x govore sve.",
+          "en": "Look at the permissions of that script. The letters r, w and x say it all."
+        }
+      }
+    },
+    {
+      "id": "append",
+      "done": {
+        "event": "custom",
+        "id": "nightly-hooked"
+      },
+      "hints": [
+        {
+          "sr": "Skripta se pokreće kao root. Šta bi root mogao da kopira za tebe?",
+          "en": "The script runs as root. What could root copy for you?"
+        },
+        {
+          "sr": "Dodaj red na kraj skripte sa `echo \"...\" >>`.",
+          "en": "Append a line to the script with `echo \"...\" >>`."
+        },
+        {
+          "sr": "`echo \"cp /var/log/auth.log /tmp/auth.log; chmod 644 /tmp/auth.log\" >> /opt/reports/nightly.sh`",
+          "en": "`echo \"cp /var/log/auth.log /tmp/auth.log; chmod 644 /tmp/auth.log\" >> /opt/reports/nightly.sh`"
+        }
+      ],
+      "nudge": {
+        "from": "Echo",
+        "text": {
+          "sr": "Skripta radi kao root i sluša svakoga ko u nju piše. Dodaj joj red.",
+          "en": "The script runs as root and obeys anyone who writes in it. Add a line."
+        }
+      }
+    },
+    {
+      "id": "wait",
+      "done": {
+        "event": "custom",
+        "id": "authlog-readable"
+      },
+      "hints": [
+        {
+          "sr": "Cron radi na 5 minuta.",
+          "en": "Cron runs every 5 minutes."
+        },
+        {
+          "sr": "`sleep` čeka. Ako ni posle toga ne možeš da pročitaš log, proveri prava kopije (`chmod 644`).",
+          "en": "`sleep` waits. If you still cannot read the log after that, check the permissions of the copy (`chmod 644`)."
+        },
+        {
+          "sr": "`sleep 300`, pa `cat /tmp/auth.log`",
+          "en": "`sleep 300`, then `cat /tmp/auth.log`"
+        }
+      ],
+      "nudge": {
+        "from": "Echo",
+        "text": {
+          "sr": "Sad strpljenja. Pet minuta, ne više.",
+          "en": "Patience now. Five minutes, no more."
+        }
+      }
+    }
+  ],
+  "goal": "wait",
+  "outro": [
+    {
+      "from": "Echo",
+      "text": {
+        "sr": "Imaš log. Hvala, dalje mogu i ja. Pošalji mi kopiju.",
+        "en": "You have the log. Thanks, I can take it from here. Send me a copy."
+      }
+    },
+    {
+      "from": "Marko",
+      "text": {
+        "sr": "Ne šalji mu ništa dok sami ne pogledamo. Nešto mi tu smrdi.",
+        "en": "Don't send him anything until we look ourselves. Something smells off."
+      }
+    }
+  ],
+  "lesson": {
+    "did": {
+      "sr": "Iskoristio si ponovljenu lozinku i skriptu koju svako može da menja, a pokreće je root.",
+      "en": "You used a reused password and a script that anyone can modify but root executes."
+    },
+    "real": {
+      "sr": "Dve male greške zajedno daju pristup celom sistemu. Većina stvarnih upada je baš takav niz sitnih propusta.",
+      "en": "Two small mistakes together open up the whole system. Most real break-ins are exactly that: a chain of small oversights."
+    },
+    "defend": {
+      "sr": "Princip najmanjih privilegija, posebna lozinka za svaki servis i redovna provera prava nad fajlovima.",
+      "en": "Least privilege, a separate password for every service and regular checks of file permissions."
+    }
+  }
+}

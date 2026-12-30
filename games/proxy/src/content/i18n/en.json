@@ -1,0 +1,1112 @@
+{
+  "ui": {
+    "achievement": "★ Achievement: {name}",
+    "level.n": "Level {n}",
+    "level.done": "✔ Level {n} solved. Points earned: {points}",
+    "delivery.useless": "Perić received the files, but there is no evidence in them. Send the log, Ana's movements or the tracking order.",
+    "note.added": "[note] {note}",
+    "cron.ran": "[cron] {job} executed",
+    "help.more": "Full manual: man {cmd}",
+    "help.title": "Commands you know:",
+    "help.footer": "Manual for a command: man <command>. If you get stuck: hint.",
+    "man.title": "PROXY Game Manual",
+    "man.name": "NAME",
+    "man.usage": "USAGE",
+    "man.options": "OPTIONS",
+    "man.examples": "EXAMPLES",
+    "man.reality": "IN REALITY",
+    "hint.none": "All steps of this level are done.",
+    "hint.cost": "-{cost} points",
+    "hint.free": "free",
+    "hint.label": "Hint {stage}/3",
+    "notes.empty": "No notes yet. Passwords, addresses and names are added here automatically.",
+    "submit.unused": "This level is not solved with submit. See objective.",
+    "submit.usage": "Usage: submit <answer>",
+    "submit.right": "Correct.",
+    "submit.wrong": "Wrong. Check the clues and try again.",
+    "reset.confirm": "Restart the level? (y/N)",
+    "reset.cancelled": "The level was not restarted.",
+    "mail.date": "Date",
+    "mail.from": "From",
+    "mail.subject": "Subject",
+    "exit.last": "You are already on your own laptop. Leave the game through the menu.",
+    "tagline": "Ana Kovač has disappeared. You have her drive.",
+    "ethics.title": "Before you start",
+    "ethics.text": "This game is a fictional simulation. Breaking into other people's systems without permission is a crime. These skills are practised legally in CTF competitions and in your own lab.",
+    "ethics.ok": "I understand",
+    "ethics.show": "Legal notice",
+    "menu": "Menu",
+    "menu.new": "New game",
+    "menu.continue": "Continue",
+    "menu.back": "Back to the game",
+    "menu.levels": "Choose a level",
+    "menu.settings": "Settings",
+    "menu.achievements": "Achievements",
+    "menu.reset": "Restart this level",
+    "menu.erase": "Erase progress",
+    "set.language": "Language",
+    "set.font": "Text size",
+    "set.contrast": "High contrast",
+    "set.learning": "Learning mode",
+    "set.learning.help": "Hints are free and every command is explained. Levels must still be solved in order, and your rank is shown as \"Learning\".",
+    "new.nick": "Your nickname",
+    "new.nick.help": "Lowercase letters, digits, hyphen. At most 16 characters.",
+    "new.nick.bad": "The nickname must start with a lowercase letter and use only a-z, 0-9, - and _.",
+    "new.nick.taken": "That name is already used in the story. Pick another one.",
+    "new.start": "Start the game",
+    "new.overwrite": "A new game erases your saved progress.",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm.erase": "Erase all progress? This cannot be undone.",
+    "confirm.reset": "Restart level {n}? What you did in this level will be undone.",
+    "confirm.replay": "Go to the start of level {n}? Progress inside the current level is lost, but solved levels and points stay.",
+    "yes.erase": "Erase",
+    "yes.reset": "Restart",
+    "yes.replay": "Go to level",
+    "levels.empty": "Solved levels appear here.",
+    "levels.current": "current",
+    "status.score": "Score",
+    "status.hints": "Hints",
+    "tab.terminal": "Terminal",
+    "tab.chat": "Chat",
+    "chat.typing": "{name} is typing…",
+    "chat.unread": "unread messages: {n}",
+    "input.label": "Command line",
+    "input.hidden": "Password (characters are not shown)",
+    "output.label": "Terminal output",
+    "keys.label": "Helper keys",
+    "key.up": "Previous command",
+    "key.down": "Next command",
+    "trimmed": "[{n} lines hidden. Narrow it down or use head, tail or LIMIT]",
+    "done.title": "What you learned",
+    "done.did": "What you did",
+    "done.real": "In reality",
+    "done.defend": "How to defend",
+    "done.next": "Next level",
+    "done.stay": "Stay a bit longer",
+    "done.points": "Points for this level: {points}",
+    "end.replay": "Play level {n} again",
+    "end.score": "Total score",
+    "end.rank": "Rank",
+    "end.menu": "Main menu",
+    "rank.kiddie": "Script kiddie",
+    "rank.junior": "Junior pentester",
+    "rank.senior": "Senior pentester",
+    "rank.lead": "Red team lead",
+    "rank.learning": "Learning",
+    "save.off": "Your browser does not allow saving. The game works, but progress is lost when you close the page.",
+    "resumed": "Game resumed.",
+    "act": "Act {n}",
+    "speaker.Marko": "Marko",
+    "speaker.Echo": "Echo ~",
+    "speaker.Ana": "Ana",
+    "speaker.Peric": "Perić",
+    "speaker.Sistem": "System"
+  },
+  "achievements": {
+    "first-step": [
+      "First trace",
+      "Solve the first level."
+    ],
+    "archaeologist": [
+      "Archaeologist",
+      "Read every file on Ana's drive."
+    ],
+    "manual": [
+      "Read the manual",
+      "Open the man pages of 10 different commands."
+    ],
+    "curious": [
+      "Curiosity",
+      "Read Ana's instructions before the finale."
+    ],
+    "good-dog": [
+      "Good dog",
+      "Get into Ana's email without a single wrong password."
+    ],
+    "one-command": [
+      "One command",
+      "Solve level 4 with a single nmap call."
+    ],
+    "strangers-script": [
+      "Never run a stranger's script",
+      "Run Echo's tool. Oh well."
+    ],
+    "read-first": [
+      "Read first",
+      "Look at Echo's script without running it."
+    ],
+    "domain-check": [
+      "Whose domain?",
+      "Compare Hub 9's real and fake domains with whois."
+    ],
+    "who-ordered": [
+      "Who ordered it?",
+      "Read the requests table."
+    ],
+    "pipeline": [
+      "Plumber",
+      "Chain four or more commands in one pipeline with uniq."
+    ],
+    "no-traces": [
+      "No traces",
+      "Finish the finale without a single rm."
+    ],
+    "custodian": [
+      "Keeper of evidence",
+      "Reach the good ending."
+    ],
+    "three-truths": [
+      "Three truths",
+      "See all three endings."
+    ],
+    "clean-work": [
+      "Clean work",
+      "Finish the whole game without hints."
+    ]
+  },
+  "explain": {
+    "help": "shows every unlocked command.",
+    "man": "opens the manual of a command.",
+    "hint": "gives the next stage of help for the first unfinished step.",
+    "notes": "shows the passwords, addresses and names found so far.",
+    "objective": "reminds you what you need to do.",
+    "submit": "hands in your conclusion when a level asks for one.",
+    "reset": "puts the level back to its start.",
+    "clear": "wipes the display, not the command history.",
+    "ls": "lists files and folders; -l adds permissions and owner, -a adds hidden files.",
+    "cd": "changes the current folder; you can see it in the prompt before the $ sign.",
+    "pwd": "prints the full path of the folder you are in.",
+    "cat": "prints the whole file to the screen.",
+    "grep": "prints only the lines that contain the text you asked for.",
+    "history": "shows the commands you have typed.",
+    "exiftool": "reads the data hidden in a photo: date, device, location and comment.",
+    "strings": "extracts the parts of a file that look like text.",
+    "login": "attempts to log in to an email account.",
+    "mail": "shows the message list or a single message.",
+    "ip": "shows your network interfaces and IP addresses.",
+    "ping": "sends small packets and measures how fast they return.",
+    "nmap": "looks for devices on a network and for ports where something is listening.",
+    "curl": "asks a web server for a page and prints it as text.",
+    "ssh": "opens an encrypted connection to another computer; `exit` brings you back.",
+    "whoami": "prints the current user name.",
+    "id": "shows the user number and the groups they belong to.",
+    "uname": "shows which system runs on this machine.",
+    "hostname": "prints the name of the machine you are on.",
+    "exit": "closes the SSH session and takes you back to the previous machine.",
+    "bash": "executes the commands of a script one by one.",
+    "base64": "turns base64 back into plain content (with -d).",
+    "dig": "asks DNS which address a domain points to.",
+    "whois": "shows when a domain was registered and through whom.",
+    "mysql": "connects to a database and sends it SQL queries.",
+    "echo": "prints text; with > or >> it writes it to a file.",
+    "sudo": "shows whether this user may do anything as root.",
+    "ps": "shows what is running on the machine and as which user.",
+    "crontab": "shows the jobs this user has scheduled.",
+    "find": "walks through folders and prints the files that match.",
+    "sleep": "moves game time forward; scheduled jobs run meanwhile.",
+    "cp": "makes a copy of a file or folder.",
+    "chmod": "decides who may read, modify and run a file.",
+    "head": "shows only the first few lines.",
+    "tail": "shows only the last few lines.",
+    "sort": "orders the lines, so equal ones end up next to each other.",
+    "uniq": "merges equal lines; with -c it also counts them.",
+    "awk": "takes only the columns you want from every line.",
+    "wc": "counts lines, words and bytes.",
+    "mkdir": "makes a new folder.",
+    "mv": "moves a file or changes its name.",
+    "rm": "permanently deletes a file.",
+    "tar": "joins several files into one archive.",
+    "sha256sum": "computes the SHA-256 fingerprint of the contents.",
+    "gpg": "handles keys and encrypts a file so that only the recipient can read it.",
+    "scp": "transfers a file to or from another computer."
+  },
+  "man": {
+    "help": {
+      "short": "list of the commands you know",
+      "usage": [
+        "help",
+        "help <cmd>",
+        "<cmd> --help"
+      ],
+      "options": [],
+      "examples": [
+        "help",
+        "help ls"
+      ],
+      "reality": "In real bash, `help` covers only built-in commands. Use `man` for the rest."
+    },
+    "man": {
+      "short": "manual page of a command",
+      "usage": [
+        "man <cmd>"
+      ],
+      "options": [],
+      "examples": [
+        "man ls",
+        "man grep"
+      ],
+      "reality": "Real man pages are longer but follow the same layout. You leave them with the q key."
+    },
+    "hint": {
+      "short": "help for the current step",
+      "usage": [
+        "hint"
+      ],
+      "options": [],
+      "examples": [
+        "hint"
+      ],
+      "reality": "A game command. The first stage is free, the second costs 50 and the third 100 points."
+    },
+    "notes": {
+      "short": "automatic notes",
+      "usage": [
+        "notes"
+      ],
+      "options": [],
+      "examples": [
+        "notes"
+      ],
+      "reality": "A game command. In reality every investigator keeps a log: what was found, where and when."
+    },
+    "objective": {
+      "short": "goal of the current level",
+      "usage": [
+        "objective"
+      ],
+      "options": [],
+      "examples": [
+        "objective"
+      ],
+      "reality": "A game command."
+    },
+    "submit": {
+      "short": "hand in an answer",
+      "usage": [
+        "submit <answer>"
+      ],
+      "options": [],
+      "examples": [
+        "submit example.com"
+      ],
+      "reality": "A game command. In CTF competitions a solution (a \"flag\") is handed in much the same way."
+    },
+    "reset": {
+      "short": "restarts the level",
+      "usage": [
+        "reset"
+      ],
+      "options": [],
+      "examples": [
+        "reset"
+      ],
+      "reality": "A game command. In real Linux, `reset` repairs a garbled terminal."
+    },
+    "clear": {
+      "short": "clears the screen",
+      "usage": [
+        "clear"
+      ],
+      "options": [],
+      "examples": [
+        "clear"
+      ],
+      "reality": "The Ctrl+L shortcut does the same."
+    },
+    "ls": {
+      "short": "list folder contents",
+      "usage": [
+        "ls [-l] [-a] [path]"
+      ],
+      "options": [
+        [
+          "-l",
+          "Long format: permissions, owner, size, date"
+        ],
+        [
+          "-a",
+          "Also show hidden files (starting with a dot)"
+        ]
+      ],
+      "examples": [
+        "ls",
+        "ls -l Documents",
+        "ls -la"
+      ],
+      "reality": "Hidden files are not protected, they are just not shown by default."
+    },
+    "cd": {
+      "short": "change folder",
+      "usage": [
+        "cd <path>",
+        "cd ..",
+        "cd ~",
+        "cd -"
+      ],
+      "options": [
+        [
+          "..",
+          "The folder above"
+        ],
+        [
+          "~",
+          "Your home folder"
+        ],
+        [
+          "-",
+          "The previous folder"
+        ]
+      ],
+      "examples": [
+        "cd Documents",
+        "cd ..",
+        "cd /etc"
+      ],
+      "reality": "A path starting with / is absolute, all others start from the current folder."
+    },
+    "pwd": {
+      "short": "print the current folder",
+      "usage": [
+        "pwd"
+      ],
+      "options": [],
+      "examples": [
+        "pwd"
+      ],
+      "reality": "The name stands for \"print working directory\"."
+    },
+    "cat": {
+      "short": "print file contents",
+      "usage": [
+        "cat [-n] <file...>"
+      ],
+      "options": [
+        [
+          "-n",
+          "Number the lines"
+        ]
+      ],
+      "examples": [
+        "cat beleske.txt",
+        "cat a.txt b.txt"
+      ],
+      "reality": "For long files people use `less`, which shows one page at a time."
+    },
+    "grep": {
+      "short": "find lines matching a pattern",
+      "usage": [
+        "grep [-i] [-n] [-v] [-c] [-r] [-A N] <pattern> [file...]"
+      ],
+      "options": [
+        [
+          "-i",
+          "Ignore upper and lower case"
+        ],
+        [
+          "-n",
+          "Show line numbers"
+        ],
+        [
+          "-v",
+          "Lines that do NOT match"
+        ],
+        [
+          "-c",
+          "Only the number of matches"
+        ],
+        [
+          "-r",
+          "Search a whole folder"
+        ],
+        [
+          "-A N",
+          "Also show N lines after a match"
+        ]
+      ],
+      "examples": [
+        "grep ssh .bash_history",
+        "grep -rn halcyon Documents",
+        "cat log.txt | grep -v admin"
+      ],
+      "reality": "Searching logs with grep is daily work for every administrator."
+    },
+    "history": {
+      "short": "your command history",
+      "usage": [
+        "history"
+      ],
+      "options": [],
+      "examples": [
+        "history",
+        "history | grep ssh"
+      ],
+      "reality": "History is stored in ~/.bash_history, so never type passwords directly into a command."
+    },
+    "exiftool": {
+      "short": "photo metadata",
+      "usage": [
+        "exiftool <file>"
+      ],
+      "options": [],
+      "examples": [
+        "exiftool Pictures/more_2022.jpg"
+      ],
+      "reality": "Many social networks strip EXIF on upload, but sending the original by email or cloud keeps it."
+    },
+    "strings": {
+      "short": "readable text from a binary file",
+      "usage": [
+        "strings <file>"
+      ],
+      "options": [],
+      "examples": [
+        "strings Pictures/bobi_ada.jpg"
+      ],
+      "reality": "A first tool for looking at an unknown file, since it reads without running it."
+    },
+    "login": {
+      "short": "log in to an email account",
+      "usage": [
+        "login <address>"
+      ],
+      "options": [],
+      "examples": [
+        "login ime@posta.example"
+      ],
+      "reality": "A game command. Trying to log in to someone else's account without permission is a crime."
+    },
+    "mail": {
+      "short": "read email",
+      "usage": [
+        "mail",
+        "mail <number>",
+        "mail -H <number>"
+      ],
+      "options": [
+        [
+          "-H",
+          "Also show the message headers"
+        ]
+      ],
+      "examples": [
+        "mail",
+        "mail 1",
+        "mail -H 2"
+      ],
+      "reality": "Headers show which servers an email really passed through. Anyone can write any sender name."
+    },
+    "ip": {
+      "short": "the computer's network addresses",
+      "usage": [
+        "ip a"
+      ],
+      "options": [],
+      "examples": [
+        "ip a"
+      ],
+      "reality": "The /24 mark means a network of 256 addresses that differ only in the last number."
+    },
+    "ping": {
+      "short": "check whether a host is reachable",
+      "usage": [
+        "ping [-c N] <host>"
+      ],
+      "options": [
+        [
+          "-c N",
+          "Send N packets (4 by default in the game)"
+        ]
+      ],
+      "examples": [
+        "ping -c 3 10.0.9.1"
+      ],
+      "reality": "Real ping on Linux keeps sending until you stop it with Ctrl+C."
+    },
+    "nmap": {
+      "short": "network and port scanner",
+      "usage": [
+        "nmap [options] <target>"
+      ],
+      "options": [
+        [
+          "-sn",
+          "Device discovery only (no port scan)"
+        ],
+        [
+          "-sV",
+          "Detect services and versions on open ports"
+        ],
+        [
+          "-p",
+          "Scan only the given ports, e.g. -p 22,80"
+        ]
+      ],
+      "examples": [
+        "nmap -sn 10.0.9.0/24",
+        "nmap -sV 10.0.9.14"
+      ],
+      "reality": "Scanning someone else's network without permission is illegal in many countries."
+    },
+    "curl": {
+      "short": "fetch web pages",
+      "usage": [
+        "curl [-I] [-s] [-o file] <url>"
+      ],
+      "options": [
+        [
+          "-I",
+          "Response headers only"
+        ],
+        [
+          "-s",
+          "No extra messages"
+        ],
+        [
+          "-o",
+          "Save to a file instead of the screen"
+        ]
+      ],
+      "examples": [
+        "curl http://10.0.9.22/",
+        "curl -I http://halcyon-data.net/"
+      ],
+      "reality": "Never pipe curl's output straight into bash unless you have read the script."
+    },
+    "ssh": {
+      "short": "log in to a remote computer",
+      "usage": [
+        "ssh <user>@<host>"
+      ],
+      "options": [],
+      "examples": [
+        "ssh ana@10.0.9.14"
+      ],
+      "reality": "Key pairs are better than passwords, and password login is best turned off."
+    },
+    "whoami": {
+      "short": "which user you are",
+      "usage": [
+        "whoami"
+      ],
+      "options": [],
+      "examples": [
+        "whoami"
+      ],
+      "reality": "The first command on an unfamiliar system."
+    },
+    "id": {
+      "short": "a user and their groups",
+      "usage": [
+        "id [user]"
+      ],
+      "options": [],
+      "examples": [
+        "id"
+      ],
+      "reality": "Groups decide permissions. Being in sudo or adm means more power."
+    },
+    "uname": {
+      "short": "system information",
+      "usage": [
+        "uname [-a]"
+      ],
+      "options": [
+        [
+          "-a",
+          "Everything: name, kernel version, architecture"
+        ]
+      ],
+      "examples": [
+        "uname -a"
+      ],
+      "reality": "The kernel version reveals whether the system is kept up to date."
+    },
+    "hostname": {
+      "short": "name of the computer",
+      "usage": [
+        "hostname"
+      ],
+      "options": [],
+      "examples": [
+        "hostname"
+      ],
+      "reality": "You can also see the name in the prompt, after the @ sign."
+    },
+    "exit": {
+      "short": "leave a remote session",
+      "usage": [
+        "exit"
+      ],
+      "options": [],
+      "examples": [
+        "exit"
+      ],
+      "reality": "A session left open is a common security mistake."
+    },
+    "bash": {
+      "short": "run a script",
+      "usage": [
+        "bash <file>",
+        "<cmd> | bash"
+      ],
+      "options": [],
+      "examples": [
+        "bash skripta.sh"
+      ],
+      "reality": "A script can do anything you can. Read it before you run it."
+    },
+    "base64": {
+      "short": "encode and decode base64",
+      "usage": [
+        "base64 [-d] [file]"
+      ],
+      "options": [
+        [
+          "-d",
+          "Decode"
+        ]
+      ],
+      "examples": [
+        "base64 -d prilog.b64",
+        "cat prilog.b64 | base64 -d"
+      ],
+      "reality": "Base64 is a notation, not protection: anyone can turn it back into the original."
+    },
+    "dig": {
+      "short": "IP address of a domain",
+      "usage": [
+        "dig [+short] <domain>"
+      ],
+      "options": [
+        [
+          "+short",
+          "Address only"
+        ]
+      ],
+      "examples": [
+        "dig +short hub9.example"
+      ],
+      "reality": "Two domains on one address often share an owner, but not always: hosting is shared."
+    },
+    "whois": {
+      "short": "domain registration data",
+      "usage": [
+        "whois <domain>"
+      ],
+      "options": [],
+      "examples": [
+        "whois hub9.example"
+      ],
+      "reality": "A domain a few days old that poses as a known company is a sure sign of fraud."
+    },
+    "mysql": {
+      "short": "MySQL database client",
+      "usage": [
+        "mysql -h <host> -u <user> -p [db]",
+        "mysql ... -e \"SQL\" [db]"
+      ],
+      "options": [
+        [
+          "-h",
+          "Server address"
+        ],
+        [
+          "-u",
+          "User"
+        ],
+        [
+          "-p",
+          "Ask for the password"
+        ],
+        [
+          "-e",
+          "Run a query and quit"
+        ]
+      ],
+      "examples": [
+        "mysql -h 203.0.113.50 -u reporting -p",
+        "SHOW DATABASES;",
+        "USE halcyon_prod;",
+        "SHOW TABLES;",
+        "DESCRIBE devices;",
+        "SELECT * FROM devices WHERE phone_model = 'Nova X2' LIMIT 5;"
+      ],
+      "reality": "A database must not be reachable from the internet. Give each account only the rights it needs."
+    },
+    "echo": {
+      "short": "print text",
+      "usage": [
+        "echo <text>",
+        "echo <text> > file",
+        "echo <text> >> file"
+      ],
+      "options": [
+        [
+          ">",
+          "Write to a file (erases old content)"
+        ],
+        [
+          ">>",
+          "Append to the end of a file"
+        ]
+      ],
+      "examples": [
+        "echo zdravo",
+        "echo \"novi red\" >> beleske.txt"
+      ],
+      "reality": "Careful: one > instead of two erases the whole file."
+    },
+    "sudo": {
+      "short": "run commands as administrator",
+      "usage": [
+        "sudo -l"
+      ],
+      "options": [
+        [
+          "-l",
+          "What may I run as administrator?"
+        ]
+      ],
+      "examples": [
+        "sudo -l"
+      ],
+      "reality": "Overly broad sudo rights are among the most common flaws on Linux servers."
+    },
+    "ps": {
+      "short": "running processes",
+      "usage": [
+        "ps aux"
+      ],
+      "options": [],
+      "examples": [
+        "ps aux",
+        "ps aux | grep root"
+      ],
+      "reality": "A password given on the command line is visible in this list to everyone on the system."
+    },
+    "crontab": {
+      "short": "a user's scheduled jobs",
+      "usage": [
+        "crontab -l"
+      ],
+      "options": [
+        [
+          "-l",
+          "List scheduled jobs"
+        ]
+      ],
+      "examples": [
+        "crontab -l",
+        "cat /etc/crontab"
+      ],
+      "reality": "System jobs live in /etc/crontab. The entry */5 means \"every 5 minutes\"."
+    },
+    "find": {
+      "short": "find files",
+      "usage": [
+        "find <path> [-name pattern] [-type f] [-perm -o+w]"
+      ],
+      "options": [
+        [
+          "-name",
+          "By name, e.g. \"*.sh\""
+        ],
+        [
+          "-type f",
+          "Files only"
+        ],
+        [
+          "-perm -o+w",
+          "Files anyone may modify"
+        ]
+      ],
+      "examples": [
+        "find /opt -name \"*.sh\"",
+        "find / -perm -o+w -type f 2>/dev/null"
+      ],
+      "reality": "Administrators use this to find files with overly broad permissions. The 2>/dev/null part hides errors."
+    },
+    "sleep": {
+      "short": "wait for a while",
+      "usage": [
+        "sleep <seconds>"
+      ],
+      "options": [],
+      "examples": [
+        "sleep 300"
+      ],
+      "reality": "In the game sleep moves time at once and runs scheduled jobs. In reality you would really wait."
+    },
+    "cp": {
+      "short": "copy files",
+      "usage": [
+        "cp [-r] <source> <target>"
+      ],
+      "options": [
+        [
+          "-r",
+          "Copy a whole folder"
+        ]
+      ],
+      "examples": [
+        "cp a.txt b.txt",
+        "cp -r folder /tmp/"
+      ],
+      "reality": "The copy belongs to whoever copies it but keeps the original permissions."
+    },
+    "chmod": {
+      "short": "change file permissions",
+      "usage": [
+        "chmod <mode> <file>"
+      ],
+      "options": [
+        [
+          "644",
+          "Owner writes, others read"
+        ],
+        [
+          "600",
+          "Only the owner reads and writes"
+        ],
+        [
+          "o+r",
+          "Let others read"
+        ]
+      ],
+      "examples": [
+        "chmod 644 log.txt",
+        "chmod o-w skripta.sh"
+      ],
+      "reality": "Mode 777 means anyone may modify the file. If root runs it, that is an open door."
+    },
+    "head": {
+      "short": "first lines of a file",
+      "usage": [
+        "head [-n N] [file]"
+      ],
+      "options": [
+        [
+          "-n N",
+          "Show the first N lines (10 by default)"
+        ]
+      ],
+      "examples": [
+        "head -n 20 /tmp/auth.log"
+      ],
+      "reality": "A good first look at a big file, to see how its lines are built."
+    },
+    "tail": {
+      "short": "last lines of a file",
+      "usage": [
+        "tail [-n N] [file]"
+      ],
+      "options": [
+        [
+          "-n N",
+          "Show the last N lines (10 by default)"
+        ]
+      ],
+      "examples": [
+        "tail -n 20 /tmp/auth.log"
+      ],
+      "reality": "In reality `tail -f` follows a log as it grows."
+    },
+    "sort": {
+      "short": "sort lines",
+      "usage": [
+        "sort [-n] [-r] [-u] [file]"
+      ],
+      "options": [
+        [
+          "-n",
+          "Sort as numbers"
+        ],
+        [
+          "-r",
+          "Reverse order"
+        ],
+        [
+          "-u",
+          "No duplicates"
+        ]
+      ],
+      "examples": [
+        "sort imena.txt",
+        "sort | uniq -c | sort -rn"
+      ],
+      "reality": "sort, uniq -c and sort -rn together make a \"top list\" of anything."
+    },
+    "uniq": {
+      "short": "merge equal neighbouring lines",
+      "usage": [
+        "uniq [-c] [file]"
+      ],
+      "options": [
+        [
+          "-c",
+          "Count repetitions"
+        ]
+      ],
+      "examples": [
+        "sort log.txt | uniq -c"
+      ],
+      "reality": "It only looks at neighbouring lines, which is why sort always goes first."
+    },
+    "awk": {
+      "short": "extract columns",
+      "usage": [
+        "awk [-F sep] '{print $N}' [file]",
+        "awk '{print $N, $M}' [file]"
+      ],
+      "options": [
+        [
+          "-F",
+          "Character that separates the columns"
+        ]
+      ],
+      "examples": [
+        "awk '{print $1}' log.txt",
+        "awk -F : '{print $1, $5}' /etc/passwd"
+      ],
+      "reality": "Real awk is a whole programming language. The game supports printing columns only."
+    },
+    "wc": {
+      "short": "count lines, words and bytes",
+      "usage": [
+        "wc [-l] [file]"
+      ],
+      "options": [
+        [
+          "-l",
+          "Lines only"
+        ]
+      ],
+      "examples": [
+        "wc -l /tmp/auth.log"
+      ],
+      "reality": "The quickest way to check how big something is before printing it."
+    },
+    "mkdir": {
+      "short": "make a folder",
+      "usage": [
+        "mkdir [-p] <folder>"
+      ],
+      "options": [
+        [
+          "-p",
+          "Also make parent folders; no error if it exists"
+        ]
+      ],
+      "examples": [
+        "mkdir -p ~/dokazi"
+      ],
+      "reality": "A separate folder for each case is half of a tidy investigation."
+    },
+    "mv": {
+      "short": "move or rename",
+      "usage": [
+        "mv <source> <target>"
+      ],
+      "options": [],
+      "examples": [
+        "mv a.txt b.txt",
+        "mv a.txt folder/"
+      ],
+      "reality": "It overwrites an existing file of the same name without asking."
+    },
+    "rm": {
+      "short": "delete files",
+      "usage": [
+        "rm [-r] [-f] <file>"
+      ],
+      "options": [
+        [
+          "-r",
+          "Delete a folder and everything in it"
+        ],
+        [
+          "-f",
+          "No message if the file is missing"
+        ]
+      ],
+      "examples": [
+        "rm stari.txt"
+      ],
+      "reality": "There is no recycle bin. And deleting logs is itself a trace."
+    },
+    "tar": {
+      "short": "pack files into an archive",
+      "usage": [
+        "tar czf <archive> <paths...>",
+        "tar tzf <archive>"
+      ],
+      "options": [
+        [
+          "czf",
+          "Create a compressed archive"
+        ],
+        [
+          "tzf",
+          "List the contents of an archive"
+        ]
+      ],
+      "examples": [
+        "tar czf dokazi.tar.gz dokazi/",
+        "tar tzf dokazi.tar.gz"
+      ],
+      "reality": "An archive keeps names, folders and dates but does not protect the contents."
+    },
+    "sha256sum": {
+      "short": "digital fingerprint of a file",
+      "usage": [
+        "sha256sum <file>"
+      ],
+      "options": [],
+      "examples": [
+        "sha256sum dokazi.tar.gz > dokazi.sha256"
+      ],
+      "reality": "Changing one letter changes the whole fingerprint. That is how you prove a file is untouched."
+    },
+    "gpg": {
+      "short": "encryption with keys",
+      "usage": [
+        "gpg --import <key>",
+        "gpg --list-keys",
+        "gpg -e -r <recipient> <file>"
+      ],
+      "options": [
+        [
+          "--import",
+          "Add someone's public key"
+        ],
+        [
+          "--list-keys",
+          "List keys"
+        ],
+        [
+          "-e -r",
+          "Encrypt for a recipient; creates a .gpg file"
+        ]
+      ],
+      "examples": [
+        "gpg --import peric.asc",
+        "gpg -e -r ime@posta.example fajl.txt"
+      ],
+      "reality": "Anyone can encrypt with a public key, but only the owner of the private key can read it."
+    },
+    "scp": {
+      "short": "copy files over SSH",
+      "usage": [
+        "scp <file...> <user>@<host>:<path>",
+        "scp <user>@<host>:<path> <file>"
+      ],
+      "options": [],
+      "examples": [
+        "scp izvestaj.pdf marko@192.0.2.40:~/",
+        "scp reporting@203.0.113.50:/tmp/auth.log ~/dokazi/"
+      ],
+      "reality": "The transfer is encrypted but the file at the destination is not, unless you encrypt it."
+    }
+  }
+}
